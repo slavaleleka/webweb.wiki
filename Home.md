@@ -50,8 +50,6 @@
     * [Syntax](#redirect-syntax)
     * [Available redirect resources](#available-resources)
         * [redirects](#redirects)
-        * [scriptlet-redirects.yml](#scriptlet-redirects.yml)
-        * [static-redirects.yml](#static-redirects.yml)
 
     * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
 * [How to build](#how-to-build)
@@ -89,35 +87,6 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 ## <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
-### <a id="abort-on-property-read"></a> abort-on-property-read
-
-Abort property reading even if it doesn't exist in execution moment
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-readjs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L864
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-write", <property>)
-```
-
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-
-**Examples**
-```
-! 1. Aborts all inline scripts trying to access `window.alert`
-utils.escape('<script></script>')
-// => '&lt;script&gt;&lt;/script&gt;'
-
-! 2. Aborts all inline scripts trying to access `window.alert`
-example2.escape('<script></script>')
-```
-[Scriptlet source](../src/scriptlets/abort-on-property-read.js)
-* * *
 ### <a id="abort-on-property-write"></a> abort-on-property-write
 
 Abort property writing
@@ -142,7 +111,7 @@ example.org#%#//scriptlet("abort-on-property-write", <property>)
 utils.escape('<script></script>')
 // => '&lt;script&gt;&lt;/script&gt;'
 ```
-[Scriptlet source](../src/scriptlets/abort-on-property-write.js)
+[Scriptlet source](./src/scriptlets/abort-on-property-write.js)
 * * *
 
 ## <a id="redirect-resources"></a> Redirect resources
@@ -165,7 +134,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 
 > uBlock Origin specifies additional resource name `none` that can disable other redirect rules. AdGuard does not support it, use `$badfilter` to disable specific rules.
 
-### <a id="available-resources"></a> Available redirect resources
+## <a id="available-resources"></a> Available redirect resources
 
 ## <a id="how-to-build"></a> How to build
 
