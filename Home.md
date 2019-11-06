@@ -5,12 +5,7 @@
 * [Scriptlets](#scriptlets)
     * [Syntax](#syntax)
     * [Available scriptlets](#available-scriptlets)
-        * [abort-current-inline-script](#abort-current-inline-script)
-        * [abort-on-property-read](#abort-on-property-read)
-        * [abort-on-property-write](#abort-on-property-write)
-        * [adjust-setInterval](#adjust-setInterval)
-        * [adjust-setTimeout](#adjust-setTimeout)
-        * [debug-current-inline-script](#debug-current-inline-script)
+-inline-script](#debug-current-inline-script)
         * [debug-on-property-read](#debug-on-property-read)
         * [debug-on-property-write](#debug-on-property-write)
         * [dir-string](#dir-string)
@@ -92,7 +87,13 @@
         * [redirects](#redirects)
         * [scriptlet-redirects.yml](#scriptlet-redirects.yml)
         * [static-redirects.yml](#static-redirects.yml)
-    * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
+### <a id=""></a> 
+
+[Redirect source](../src/redirects/static-redirects.yml)
+* * *### <a id=""></a> 
+
+[Scriptlet source](../src/scriptlets/set-popads-dummy.js)
+* * *    * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
 * [How to build](#how-to-build)
 * [Browser compatibility](#browser-compatibility)
 
@@ -128,13 +129,7 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 ### <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
-### <a id=""></a> 
-
-[Scriptlet source](../src/scriptlets/set-popads-dummy.js)
-* * *### <a id=""></a> 
-
-[Redirect source](../src/redirects/static-redirects.yml)
-* * *## <a id="how-to-build"></a> How to build
+## <a id="how-to-build"></a> How to build
 
 Install dependencies
 ```
