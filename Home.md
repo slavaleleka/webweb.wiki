@@ -126,7 +126,7 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 
 This rule applies the `abort-on-property-read` scriptlet on all pages of `example.org` and its subdomains, and passes one orgument to it (`alert`).
 
-### <a id="available-scriptlets"></a> Available scriptlets
+## <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
 ### <a id="abort-on-property-write"></a> abort-on-property-write
