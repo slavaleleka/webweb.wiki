@@ -114,7 +114,7 @@ rule = [domains]  "#%#//scriptlet(" scriptletName arguments ")"
 > * The meanining of the arguments depends on the scriptlet.
 > * You can use either single or double quotes for the scriptlet name and arguments.
 > * Special characters must be escaped properly:
->     * `"prop["nested"]"` - valid
+>     * `"prop[\"nested\"]"` - valid
 >     * `"prop['nested']"` - also valid
 >     * `"prop["nested"]"` - not valid
 
@@ -129,14 +129,58 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 ### <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
-### <a id=""></a> 
+### <a id="abort-on-property-write"></a> abort-on-property-write
 
-[Scriptlet source](../src/scriptlets/set-popads-dummy.js)
+Abort property writing
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-writejs-
+
+Related ABP source:
+https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L896
+
+**Syntax**
+```
+example.org#%#//scriptlet("abort-on-property-write", <property>)
+```
+
+**Parameters**
+- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+
+**Examples**
+```
+! Aborts all inline scripts trying to access `window.alert`
+utils.escape('<script></script>')
+// => '&lt;script&gt;&lt;/script&gt;'
+```
+[Scriptlet source](../src/scriptlets/abort-on-property-write.js)
 * * *
 ## <a id="redirect-resources"></a> Redirect resources
-### <a id=""></a> 
+### <a id="abort-on-property-write"></a> abort-on-property-write
 
-[Redirect source](../src/redirects/static-redirects.yml)
+Abort property writing
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-writejs-
+
+Related ABP source:
+https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L896
+
+**Syntax**
+```
+example.org#%#//scriptlet("abort-on-property-write", <property>)
+```
+
+**Parameters**
+- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+
+**Examples**
+```
+! Aborts all inline scripts trying to access `window.alert`
+utils.escape('<script></script>')
+// => '&lt;script&gt;&lt;/script&gt;'
+```
+[Scriptlet source](../src/scriptlets/abort-on-property-write.js)
 * * *
 ## <a id="how-to-build"></a> How to build
 
