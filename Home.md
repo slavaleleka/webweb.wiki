@@ -1,11 +1,15 @@
-<!-- part 1 -- beginning of final readme file -->
 # AdGuard Scriptlets and Resources
 [![Build Status](https://travis-ci.org/AdguardTeam/Scriptlets.svg?branch=master)](https://travis-ci.org/AdguardTeam/Scriptlets)
 
 * [Scriptlets](#scriptlets)
     * [Syntax](#syntax)
     * [Available scriptlets](#available-scriptlets)
--inline-script](#debug-current-inline-script)
+        * [abort-current-inline-script](#abort-current-inline-script)
+        * [abort-on-property-read](#abort-on-property-read)
+        * [abort-on-property-write](#abort-on-property-write)
+        * [adjust-setInterval](#adjust-setInterval)
+        * [adjust-setTimeout](#adjust-setTimeout)
+        * [debug-current-inline-script](#debug-current-inline-script)
         * [debug-on-property-read](#debug-on-property-read)
         * [debug-on-property-write](#debug-on-property-write)
         * [dir-string](#dir-string)
@@ -40,6 +44,7 @@
         * [scorecardresearch-beacon](#scorecardresearch-beacon)
         * [set-constant](#set-constant)
         * [set-popads-dummy](#set-popads-dummy)
+
     * [Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)
 * [Redirect resources](#redirect-resources)
     * [Syntax](#redirect-syntax)
@@ -87,13 +92,8 @@
         * [redirects](#redirects)
         * [scriptlet-redirects.yml](#scriptlet-redirects.yml)
         * [static-redirects.yml](#static-redirects.yml)
-### <a id=""></a> 
 
-[Redirect source](../src/redirects/static-redirects.yml)
-* * *### <a id=""></a> 
-
-[Scriptlet source](../src/scriptlets/set-popads-dummy.js)
-* * *    * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
+    * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
 * [How to build](#how-to-build)
 * [Browser compatibility](#browser-compatibility)
 
@@ -114,7 +114,7 @@ rule = [domains]  "#%#//scriptlet(" scriptletName arguments ")"
 > * The meanining of the arguments depends on the scriptlet.
 > * You can use either single or double quotes for the scriptlet name and arguments.
 > * Special characters must be escaped properly:
->     * `"prop[\"nested\"]"` - valid
+>     * `"prop["nested"]"` - valid
 >     * `"prop['nested']"` - also valid
 >     * `"prop["nested"]"` - not valid
 
@@ -129,6 +129,15 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 ### <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
+### <a id=""></a> 
+
+[Scriptlet source](../src/scriptlets/set-popads-dummy.js)
+* * *
+## <a id="redirect-resources"></a> Redirect resources
+### <a id=""></a> 
+
+[Redirect source](../src/redirects/static-redirects.yml)
+* * *
 ## <a id="how-to-build"></a> How to build
 
 Install dependencies
@@ -274,5 +283,3 @@ const redirect = redirect.getRedirect('noopjs');
 | Chrome | Edge | Firefox | IE | Opera | Safari |
 |--|--|--|--|--|--|
 | 55 | 15 | 52 | 11 | 42 | 10 |
-
-<!-- the end of README -->
