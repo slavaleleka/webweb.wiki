@@ -49,46 +49,6 @@
 * [Redirect resources](#redirect-resources)
     * [Syntax](#redirect-syntax)
     * [Available redirect resources](#available-resources)
-        * [abort-current-inline-script](#abort-current-inline-script)
-        * [abort-on-property-read](#abort-on-property-read)
-        * [abort-on-property-write](#abort-on-property-write)
-        * [adjust-setInterval](#adjust-setInterval)
-        * [adjust-setTimeout](#adjust-setTimeout)
-        * [debug-current-inline-script](#debug-current-inline-script)
-        * [debug-on-property-read](#debug-on-property-read)
-        * [debug-on-property-write](#debug-on-property-write)
-        * [dir-string](#dir-string)
-        * [disable-newtab-links](#disable-newtab-links)
-        * [google-analytics-ga](#google-analytics-ga)
-        * [google-analytics](#google-analytics)
-        * [googlesyndication-adsbygoogle](#googlesyndication-adsbygoogle)
-        * [googletagmanager-gtm](#googletagmanager-gtm)
-        * [googletagservices-gpt](#googletagservices-gpt)
-        * [index](#index)
-        * [json-prune](#json-prune)
-        * [log-addEventListener](#log-addEventListener)
-        * [log-eval](#log-eval)
-        * [log-setInterval](#log-setInterval)
-        * [log-setTimeout](#log-setTimeout)
-        * [log](#log)
-        * [metrika-yandex-tag](#metrika-yandex-tag)
-        * [metrika-yandex-watch](#metrika-yandex-watch)
-        * [noeval](#noeval)
-        * [nowebrtc](#nowebrtc)
-        * [prevent-addEventListener](#prevent-addEventListener)
-        * [prevent-adfly](#prevent-adfly)
-        * [prevent-bab](#prevent-bab)
-        * [prevent-eval-if](#prevent-eval-if)
-        * [prevent-fab-3.2.0](#prevent-fab-3.2.0)
-        * [prevent-popads-net](#prevent-popads-net)
-        * [prevent-setInterval](#prevent-setInterval)
-        * [prevent-setTimeout](#prevent-setTimeout)
-        * [prevent-window-open](#prevent-window-open)
-        * [remove-attr](#remove-attr)
-        * [remove-cookie](#remove-cookie)
-        * [scorecardresearch-beacon](#scorecardresearch-beacon)
-        * [set-constant](#set-constant)
-        * [set-popads-dummy](#set-popads-dummy)
         * [redirects](#redirects)
         * [scriptlet-redirects.yml](#scriptlet-redirects.yml)
         * [static-redirects.yml](#static-redirects.yml)
@@ -186,61 +146,6 @@ utils.escape('<script></script>')
 * * *
 
 ## <a id="redirect-resources"></a> Redirect resources
-### <a id="abort-on-property-read"></a> abort-on-property-read
-
-Abort property reading even if it doesn't exist in execution moment
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-readjs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L864
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-write", <property>)
-```
-
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-
-**Examples**
-```
-! 1. Aborts all inline scripts trying to access `window.alert`
-utils.escape('<script></script>')
-// => '&lt;script&gt;&lt;/script&gt;'
-
-! 2. Aborts all inline scripts trying to access `window.alert`
-example2.escape('<script></script>')
-```
-[Scriptlet source](../src/scriptlets/abort-on-property-read.js)
-* * *
-### <a id="abort-on-property-write"></a> abort-on-property-write
-
-Abort property writing
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-writejs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L896
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-write", <property>)
-```
-
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-
-**Examples**
-```
-! Aborts all inline scripts trying to access `window.alert`
-utils.escape('<script></script>')
-// => '&lt;script&gt;&lt;/script&gt;'
-```
-[Scriptlet source](../src/scriptlets/abort-on-property-write.js)
-* * *
 
 ## <a id="how-to-build"></a> How to build
 
