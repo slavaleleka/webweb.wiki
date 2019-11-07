@@ -1,17 +1,17 @@
 
-```Apex
+```Agda
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```ABNF
+```Assembly
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```AGS Script
+```AsciiDoc
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```AMPL
+```Blade
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
