@@ -1,331 +1,41 @@
 
-```CartoCSS
+```ABAP
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-This rule applies the `abort-on-property-read` scriptlet on all pages of `example.org` and its subdomains, and passes one orgument to it (`alert`).
-
-## <a id="available-scriptlets"></a> Available scriptlets
-
-This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
-
-### <a id="abort-current-inline-script"></a> abort-current-inline-script
-
-Aborts an inline script when it attempts to **read** the specified property
-AND when the contents of the `<script>` element contains the specified
-text or matches the regular expression.
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-current-inline-scriptjs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L928
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>])
-```
-
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-- `search` (optional) string or regular expression that must match the inline script contents. If not set, abort all inline scripts which are trying to access the specified property.
-
-**Examples**
-1. Aborts all inline scripts trying to access `window.alert`
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert")
-    ```
-
-2. Aborts inline scripts which are trying to access `window.alert` and contain `Hello, world`.
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert", "Hello, world")
-    ```
-
-    For instance, the following script will be aborted
-    ```html
-    <script>alert("Hello, world");</script>
-    ```
-
-3. Aborts inline scripts which are trying to access `window.alert` and match this regexp: `/Hello.+world/`.
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert", "/Hello.+world/")
-    ```
-
-    For instance, the following scripts will be aborted:
-    ```html
-    <script>alert("Hello, big world");</script>
-    ```
-    ```html
-    <script>alert("Hello, little world");</script>
-    ```
-
-    This script will not be aborted:
-    ```html
-    <script>alert("Hi, little world");</script>
-    ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
-* * *
-
-### <a id="abort-on-property-write"></a> abort-on-property-write
-
-Aborts a script when it attempts to **read** the specified property.
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-readjs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L864
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-read", <property>)
-```
-
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-
-**Examples**
-```
-! Aborts script when it tries to access `window.alert`
+```ABNF
 example.org#%#//scriptlet("abort-on-property-read", "alert")
-
-! Aborts script when it tries to access `navigator.language`
-example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
-```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
-* * *
-
-### <a id="abort-on-property-write"></a> abort-on-property-write
-
-Aborts a script when it attempts to **write** the specified property.
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-writejs-
-
-Related ABP source:
-https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L896
-
-**Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-write", <property>)
 ```
 
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-
-**Examples**
-```
-! Aborts all inline scripts trying to access `window.alert`
-utils.escape('<script></script>')
-// => '&lt;script&gt;&lt;/script&gt;'
-```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
-* * *
-
-### <a id="set-constant"></a> set-constant
-
-Creates a constant property and assigns it one of the values from the predefined list.
-
-> Actually, it's not a constant. Please note, that it can be rewritten with a value of a different type.
-
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#set-constantjs-
-
-**Syntax**
-```
-example.org#%#//scriptlet("set-constant", <property>, <value>)
+```AGS Script
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-**Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-- `value` (required). Possible values:
-    - positive decimal integer `<= 32767`
-    - one of the predefined constants:
-        - `undefined`
-        - `false`
-        - `true`
-        - `null`
-        - `noopFunc` - function with empty body
-        - `trueFunc` - function returning true
-        - `falseFunc` - function returning false
-        - `''` - empty string
-
-**Examples**
-```
-! window.firstConst === false // this comparision will return true
-example.org#%#//scriptlet("set-constant", "firstConst", "false")
-
-! window.secondConst() === true // call to the secondConst will return true
-example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
-```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
-* * *
-
-
-## <a id="redirect-resources"></a> Redirect resources
-
-AdGuard is able to redirect web requests to a local "resource".
-
-### <a id="redirect-syntax"></a> Syntax
-
-AdGuard uses the same filtering syntax as [uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#redirect). Also, it is compatible with ABP `$rewrite` modifier.
-
-`$redirect` is a modifier for the [basic filtering rules](https://kb.adguard.com/en/general/how-to-create-your-own-ad-filters#basic-rules-syntax) so rules with this modifier support all other basic modifiers like `$domain`, `$third-party`, `$script`, etc.
-
-The value of the `$redirect` modifier must be the name of the resource, that will be used for redirection. See the list of resources [below](#available-resources).
-
-**Examples**
-* `||example.org/script.js$script,redirect=noopjs` -- redirects all requests to `script.js` to the resource named `noopjs`.
-* `||example.org/test.mp4$media,redirect=noopmp4-1s` -- redirects all requests to `test.mp4` to the resource named `noopmp4-1s`.
-
-> `$redirect` rules priority is higher than the regular basic blocking rules' priority. This means that if there's a basic blocking rule (even with `$important` modifier), `$redirect` rule will prevail over it. If there's a whitelist (`@@`) rule matching the same URL, it will disable redirecting as well (unless the `$redirect` rule is also marked as `$important`).
-
-> uBlock Origin specifies additional resource name `none` that can disable other redirect rules. AdGuard does not support it, use `$badfilter` to disable specific rules.
-
-## <a id="available-resources"></a> Available redirect resources
-
-## <a id="how-to-build"></a> How to build
-
-Install dependencies
-```
-yarn install
+```AMPL
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-Build for Extension
-```
-yarn build
-```
-
-Build for Corelibs
-```
-yarn corelibs
+```ANTLR
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-Build dev (rebuild js files on every change)
-```
-yarn watch
-```
-
-Run node testing
-```
-yarn test
+```APL
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-Run tests gui
 ```
-yarn gui-test
-```
-
-
-To run browserstack tests create `.env` file or rename `.env-example`.
-
-Fill in <username> and <key> with data from your Browserstack profile.
-Run next command
-```
-yarn browserstack
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-### Build output
-
-#### Scriptlets library
-
-`dist/scriptlets.js`
-
-Creates a global variable `scriptlets`.
-
-```javascript
-/**
-* Returns scriptlet code
-*
-* @param {Source} source
-* @returns {string}
-*/
-scriptlets.invoke(source)
+```
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-#### Corelibs library
-
-`dist/scriptlets.corelibs.json`
-
-File example
 ```
-{
-    "version": "1.0.0",
-    "scriptlets": [
-        {
-            "names": [
-                "abort-on-property-read",
-                "ubo-abort-on-property-read.js",
-                "abp-abort-on-property-read"
-            ],
-            "scriptlet": "function() { ...code... }"
-        },
-    ]
-}
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-Schema
 ```
-{
-    "type": "object",
-    "properties": {
-        "version": {
-            "type": "string"
-        },
-        "scriptlets": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "names": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    },
-                    "scriptlet": {
-                        "type": "string"
-                    }
-                },
-            }
-        }
-    }
-}
+example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-#### Redirects library
-```
-dist/redirects.js
-dist/redirects.yml
-```
-
-Creates a global variable `Redirects`.
-
-```javascript
-// Usage
-
-/**
- * Converts rawYaml into JS object with sources titles used as keys
- */
-const redirects = new Redirects(rawYaml)
-
-/**
- * Returns redirect source object by title
- */
-const redirect = redirect.getRedirect('noopjs');
-
-/**
- * Redirect - object with following props
- * {
- *      title: 1x1-transparent.gif
- *      comment: http://probablyprogramming.com/2009/03/15/the-tiniest-gif-ever
- *      contentType: image/gif;base64
- *      content: R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==
- * }
- */
-```
-
-## <a id="browser-compatibility"> Browser Compatibility
-| Chrome | Edge | Firefox | IE | Opera | Safari |
-|--|--|--|--|--|--|
-| 55 | 15 | 52 | 11 | 42 | 10 |
