@@ -88,7 +88,7 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
 
-### <a id="abort-current-inline-script"></a> 💥 abort-current-inline-script
+### <a id="abort-current-inline-script"></a> ⚡️ abort-current-inline-script
 
 Aborts an inline script when it attempts to **read** the specified property
 AND when the contents of the `<script>` element contains the specified
@@ -145,7 +145,7 @@ example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>]
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
 * * *
 
-### <a id="abort-on-property-read"></a> 💥 abort-on-property-read
+### <a id="abort-on-property-read"></a> ⚡️ abort-on-property-read
 
 Aborts a script when it attempts to **read** the specified property.
 
@@ -174,7 +174,7 @@ example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
 * * *
 
-### <a id="abort-on-property-write"></a> 💥 abort-on-property-write
+### <a id="abort-on-property-write"></a> ⚡️ abort-on-property-write
 
 Aborts a script when it attempts to **write** the specified property.
 
@@ -201,7 +201,21 @@ utils.escape('<script></script>')
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
 * * *
 
-### <a id="log-addEventListener"></a> 💥 log-addEventListener
+### <a id="debug-current-inline-script"></a> ⚡️ debug-current-inline-script
+
+This scriptlet is basically the same as [abort-current-inline-script](#abort-current-inline-script), but instead of aborting it starts the debugger.
+
+**Syntax**
+```
+! Aborts script when it tries to access `window.alert`
+example.org#%#//scriptlet("debug-current-inline-script", "alert")
+```
+
+**It is not supposed to be used in production filter lists!**
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js)
+* * *
+
+### <a id="log-addEventListener"></a> ⚡️ log-addEventListener
 
 Logs all addEventListener calls to the console
 
@@ -215,7 +229,7 @@ example.org#%#//scriptlet("log-addEventListener")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js)
 * * *
 
-### <a id="log-eval"></a> 💥 log-eval
+### <a id="log-eval"></a> ⚡️ log-eval
 
 Logs all `eval()` or `new Function()` calls to the console
 
@@ -226,7 +240,7 @@ example.org#%#//scriptlet("log-eval")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js)
 * * *
 
-### <a id="log-setInterval"></a> 💥 log-setInterval
+### <a id="log-setInterval"></a> ⚡️ log-setInterval
 
 Logs all setInterval calls to the console
 
@@ -240,7 +254,7 @@ example.org#%#//scriptlet("log-setInterval")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js)
 * * *
 
-### <a id="log"></a> 💥 log
+### <a id="log"></a> ⚡️ log
 
 A simple scriptlet which only purpose is to print arguments to console.
 This scriptlet can be helpful for debugging and troubleshooting other scriptlets.
@@ -251,7 +265,7 @@ example.org#%#//scriptlet("log", "arg1", "arg2")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js)
 * * *
 
-### <a id="nowebrtc"></a> 💥 nowebrtc
+### <a id="nowebrtc"></a> ⚡️ nowebrtc
 
 Disables WebRTC by overriding `RTCPeerConnection`. The overriden function will log every attempt to create a new connection.
 
@@ -265,7 +279,7 @@ example.org#%#//scriptlet("nowebrtc")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js)
 * * *
 
-### <a id="prevent-addEventListener"></a> 💥 prevent-addEventListener
+### <a id="prevent-addEventListener"></a> ⚡️ prevent-addEventListener
 
 Prevents adding event listeners for the specified events and callbacks.
 
@@ -301,7 +315,21 @@ example.org#%#//scriptlet("prevent-addEventListener"[, eventSearch[, functionSea
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js)
 * * *
 
-### <a id="prevent-bab"></a> 💥 prevent-bab
+### <a id="prevent-adfly"></a> ⚡️ prevent-adfly
+
+Prevents anti-adblock scripts on adfly short links.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#adfly-defuserjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-adfly")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js)
+* * *
+
+### <a id="prevent-bab"></a> ⚡️ prevent-bab
 
 Prevents BlockAdblock script from detecting an ad blocker.
 
@@ -315,7 +343,35 @@ example.org#%#//scriptlet("prevent-bab")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js)
 * * *
 
-### <a id="prevent-setInterval"></a> 💥 prevent-setInterval
+### <a id="prevent-fab-3.2.0"></a> ⚡️ prevent-fab-3.2.0
+
+Prevents execution of the FAB script v3.2.0
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#fuckadblockjs-320-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-fab-3.2.0")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
+* * *
+
+### <a id="prevent-popads-net"></a> ⚡️ prevent-popads-net
+
+Aborts on property write (PopAds, popns), throws reference error with random id
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#popadsnetjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-popads-net")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
+* * *
+
+### <a id="prevent-setInterval"></a> ⚡️ prevent-setInterval
 
 Prevents a `setInterval` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified interval.
 
@@ -359,7 +415,7 @@ example.org#%#//scriptlet("prevent-setInterval"[, <search>[, <interval>]])
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js)
 * * *
 
-### <a id="prevent-setTimeout"></a> 💥 prevent-setTimeout
+### <a id="prevent-setTimeout"></a> ⚡️ prevent-setTimeout
 
 Prevents a `setTimeout` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified delay.
 
@@ -403,7 +459,7 @@ example.org#%#//scriptlet("prevent-setTimeout"[, <search>[, <delay>]])
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js)
 * * *
 
-### <a id="prevent-window-open"></a> 💥 prevent-window-open
+### <a id="prevent-window-open"></a> ⚡️ prevent-window-open
 
 Prevents `window.open` calls when URL either matches or not matches the specified string/regexp. Using it without parameters prevents all `window.open` calls.
 
@@ -443,7 +499,7 @@ example.org#%#//scriptlet("prevent-window-open"[, <match>[, <search>]])
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js)
 * * *
 
-### <a id="remove-cookie"></a> 💥 remove-cookie
+### <a id="remove-cookie"></a> ⚡️ remove-cookie
 
 Removes current page cookies by passed string matching with name. For current domain and subdomains. Runs on load and before unload.
 
@@ -476,7 +532,7 @@ example.org#%#//scriptlet("remove-cookie"[, match])
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js)
 * * *
 
-### <a id="set-constant"></a> 💥 set-constant
+### <a id="set-constant"></a> ⚡️ set-constant
 
 Creates a constant property and assigns it one of the values from the predefined list.
 
@@ -513,6 +569,20 @@ example.org#%#//scriptlet("set-constant", "firstConst", "false")
 example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
 ```
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
+* * *
+
+### <a id="set-popads-dummy"></a> ⚡️ set-popads-dummy
+
+Sets static properties PopAds and popns.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("set-popads-dummy")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
 * * *
 
 
