@@ -87,9 +87,96 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 ## <a id="available-scriptlets"></a> Available scriptlets
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
+
+### <a id="abort-current-inline-script"></a> abort-current-inline-script
+
+Aborts an inline script when it attempts to **read** the specified property
+AND when the contents of the `<script>` element contains the specified
+text or matches the regular expression.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-current-inline-scriptjs-
+
+Related ABP source:
+https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L928
+
+**Syntax**
+```
+example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>])
+```
+
+**Parameters**
+- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+- `search` (optional) string or regular expression that must match the inline script contents. If not set, abort all inline scripts which are trying to access the specified property.
+
+**Examples**
+1. Aborts all inline scripts trying to access `window.alert`
+    ```
+    example.org#%#//scriptlet("abort-current-inline-script", "alert")
+    ```
+
+2. Aborts inline scripts which are trying to access `window.alert` and contain `Hello, world`.
+    ```
+    example.org#%#//scriptlet("abort-current-inline-script", "alert", "Hello, world")
+    ```
+
+    For instance, the following script will be aborted
+    ```html
+    <script>alert("Hello, world");</script>
+    ```
+
+3. Aborts inline scripts which are trying to access `window.alert` and match this regexp: `/Hello.+world/`.
+    ```
+    example.org#%#//scriptlet("abort-current-inline-script", "alert", "/Hello.+world/")
+    ```
+
+    For instance, the following scripts will be aborted:
+    ```html
+    <script>alert("Hello, big world");</script>
+    ```
+    ```html
+    <script>alert("Hello, little world");</script>
+    ```
+
+    This script will not be aborted:
+    ```html
+    <script>alert("Hi, little world");</script>
+    ```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
+* * *
+
 ### <a id="abort-on-property-write"></a> abort-on-property-write
 
-Abort property writing
+Aborts a script when it attempts to **read** the specified property.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-readjs-
+
+Related ABP source:
+https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L864
+
+**Syntax**
+```
+example.org#%#//scriptlet("abort-on-property-read", <property>)
+```
+
+**Parameters**
+- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+
+**Examples**
+```
+! Aborts script when it tries to access `window.alert`
+example.org#%#//scriptlet("abort-on-property-read", "alert")
+
+! Aborts script when it tries to access `navigator.language`
+example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
+* * *
+
+### <a id="abort-on-property-write"></a> abort-on-property-write
+
+Aborts a script when it attempts to **write** the specified property.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#abort-on-property-writejs-
@@ -111,8 +198,48 @@ example.org#%#//scriptlet("abort-on-property-write", <property>)
 utils.escape('<script></script>')
 // => '&lt;script&gt;&lt;/script&gt;'
 ```
-[Scriptlet source](./src/scriptlets/abort-on-property-write.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
 * * *
+
+### <a id="set-constant"></a> set-constant
+
+Creates a constant property and assigns it one of the values from the predefined list.
+
+> Actually, it's not a constant. Please note, that it can be rewritten with a value of a different type.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#set-constantjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("set-constant", <property>, <value>)
+```
+
+**Parameters**
+- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+- `value` (required). Possible values:
+    - positive decimal integer `<= 32767`
+    - one of the predefined constants:
+        - `undefined`
+        - `false`
+        - `true`
+        - `null`
+        - `noopFunc` - function with empty body
+        - `trueFunc` - function returning true
+        - `falseFunc` - function returning false
+        - `''` - empty string
+
+**Examples**
+```
+! window.firstConst === false // this comparision will return true
+example.org#%#//scriptlet("set-constant", "firstConst", "false")
+
+! window.secondConst() === true // call to the secondConst will return true
+example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
+* * *
+
 
 ## <a id="redirect-resources"></a> Redirect resources
 
