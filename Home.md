@@ -1,5 +1,5 @@
 
-```D
+```Factor
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
@@ -7,7 +7,7 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```Brainfuck
+```Fancy
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
