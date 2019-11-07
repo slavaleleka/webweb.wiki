@@ -1,5 +1,5 @@
 
-```java
+```css
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
