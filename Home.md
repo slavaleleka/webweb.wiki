@@ -1,5 +1,5 @@
 
-```COLLADA
+```D
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
