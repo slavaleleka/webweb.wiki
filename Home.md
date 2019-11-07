@@ -1,5 +1,5 @@
 
-```Agda
+```COLLADA
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
@@ -7,35 +7,35 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```AsciiDoc
+```Brainfuck
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```Blade
+```CLIPS
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```ANTLR
+```Ceylon
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```APL
+```Chapel
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```
+```ChucK
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```
+```Clean
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```
+```Cool
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
-```
+```Crystal
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
