@@ -1,5 +1,5 @@
 
-```css
+```CartoCSS
 example.org#%#//scriptlet("abort-on-property-read", "alert")
 ```
 
