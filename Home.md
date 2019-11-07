@@ -88,7 +88,7 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
 
-### <a id="abort-current-inline-script"></a> abort-current-inline-script
+### <a id="abort-current-inline-script"></a> 💥 abort-current-inline-script
 
 Aborts an inline script when it attempts to **read** the specified property
 AND when the contents of the `<script>` element contains the specified
@@ -145,7 +145,7 @@ example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>]
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
 * * *
 
-### <a id="abort-on-property-write"></a> abort-on-property-write
+### <a id="abort-on-property-read"></a> 💥 abort-on-property-read
 
 Aborts a script when it attempts to **read** the specified property.
 
@@ -174,7 +174,7 @@ example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
 * * *
 
-### <a id="abort-on-property-write"></a> abort-on-property-write
+### <a id="abort-on-property-write"></a> 💥 abort-on-property-write
 
 Aborts a script when it attempts to **write** the specified property.
 
@@ -201,7 +201,165 @@ utils.escape('<script></script>')
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
 * * *
 
-### <a id="abort-current-inline-script"></a> abort-current-inline-script
+### <a id="log-addEventListener"></a> 💥 log-addEventListener
+
+Logs all addEventListener calls to the console
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-loggerjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("log-addEventListener")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js)
+* * *
+
+### <a id="log-eval"></a> 💥 log-eval
+
+Logs all `eval()` or `new Function()` calls to the console
+
+**Syntax**
+```
+example.org#%#//scriptlet("log-eval")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js)
+* * *
+
+### <a id="log-setInterval"></a> 💥 log-setInterval
+
+Logs all setInterval calls to the console
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-loggerjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("log-setInterval")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js)
+* * *
+
+### <a id="log"></a> 💥 log
+
+A simple scriptlet which only purpose is to print arguments to console.
+This scriptlet can be helpful for debugging and troubleshooting other scriptlets.
+**Example**
+```
+example.org#%#//scriptlet("log", "arg1", "arg2")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js)
+* * *
+
+### <a id="nowebrtc"></a> 💥 nowebrtc
+
+Disables WebRTC by overriding `RTCPeerConnection`. The overriden function will log every attempt to create a new connection.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#nowebrtcjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("nowebrtc")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js)
+* * *
+
+### <a id="prevent-addEventListener"></a> 💥 prevent-addEventListener
+
+Prevents adding event listeners for the specified events and callbacks.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-defuserjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-addEventListener"[, eventSearch[, functionSearch]])
+```
+
+**Parameters**
+- `eventSearch` (optional) String or regex matching the event name. If not specified, the scriptlets prevents all event listeners.
+- `functionSearch` (optional) String or regex matching the event listener function body. If not set, the scriptlet prevents all event listeners with event name matching `eventSearch`.
+
+**Examples**
+1. Prevent all `click` listeners:
+```
+    example.org#%#//scriptlet("prevent-addEventListener", "click")
+```
+
+2. Prevent 'click' listeners with the callback body containing `searchString`.
+```
+    example.org#%#//scriptlet("prevent-addEventListener", "click", "searchString")
+```
+
+    For instance, this listener will not be called:
+```javascript
+    el.addEventListener('click', () => {
+        window.test = 'searchString';
+    });
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js)
+* * *
+
+### <a id="prevent-bab"></a> 💥 prevent-bab
+
+Prevents BlockAdblock script from detecting an ad blocker.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#bab-defuserjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-bab")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js)
+* * *
+
+### <a id="prevent-setInterval"></a> 💥 prevent-setInterval
+
+Prevents a `setInterval` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified interval.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-defuserjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-setInterval"[, <search>[, <interval>]])
+```
+
+**Parameters**
+- `search` (optional) string or regular expression that must match the stringified callback . If not set, prevents all `setInterval` calls.
+- `interval` (optional) must be an integer. If set, it matches the interval passed to the `setInterval` call.
+
+**Example**
+
+1. Prevents `setInterval` calls if the callback contains `value` and the interval is set to `300`.
+    ```
+    example.org#%#//scriptlet("prevent-setInterval", "value", "300")
+    ```
+
+    For instance, the followiing call will be prevented:
+    ```javascript
+    setInterval(function () {
+        window.test = "value";
+    }, 300);
+    ```
+
+2. Prevents `setInterval` calls if the callback matches `/\.test/` regardless of the interval.
+    ```
+    example.org#%#//scriptlet("prevent-setInterval", "/\.test/")
+    ```
+
+    For instance, the followiing call will be prevented:
+    ```javascript
+    setInterval(function () {
+        window.test = "value";
+    }, 100);
+    ```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js)
+* * *
+
+### <a id="prevent-setTimeout"></a> 💥 prevent-setTimeout
 
 Prevents a `setTimeout` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified delay.
 
@@ -245,7 +403,80 @@ example.org#%#//scriptlet("prevent-setTimeout"[, <search>[, <delay>]])
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js)
 * * *
 
-### <a id="set-constant"></a> set-constant
+### <a id="prevent-window-open"></a> 💥 prevent-window-open
+
+Prevents `window.open` calls when URL either matches or not matches the specified string/regexp. Using it without parameters prevents all `window.open` calls.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#windowopen-defuserjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("prevent-window-open"[, <match>[, <search>]])
+```
+
+**Parameters**
+- `match` (optional) defaults to "matching", any positive number for "matching", 0 or any string for "not matching",
+- `search` (optional) string or regexp for matching the URL passed to `window.open` call.
+
+**Example**
+
+1. Prevent all `window.open` calls:
+```
+    example.org#%#//scriptlet("prevent-window-open")
+```
+
+2. Prevent `window.open` for all URLs containing `example`:
+```
+    example.org#%#//scriptlet("prevent-window-open", "1", "example")
+```
+
+3. Prevent `window.open` for all URLs matching RegExp `/example\./`:
+```
+    example.org#%#//scriptlet("prevent-window-open", "1", "/example\./")
+```
+
+4. Prevent `window.open` for all URLs **NOT** containing `example`:
+```
+    example.org#%#//scriptlet("prevent-window-open", "0", "example")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js)
+* * *
+
+### <a id="remove-cookie"></a> 💥 remove-cookie
+
+Removes current page cookies by passed string matching with name. For current domain and subdomains. Runs on load and before unload.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#cookie-removerjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("remove-cookie"[, match])
+```
+
+**Parameters**
+- `match` (optional) String or regex matching the cookie name. If not specified all accessible cookies will be removed.
+
+**Examples**
+1. Removes all cookies:
+```
+    example.org#%#//scriptlet("remove-cookie")
+```
+
+2. Removes cookies which name contains `example` string.
+```
+    example.org#%#//scriptlet("remove-cookie", "example")
+```
+
+    For instance this cookie will be removed
+    ```javascript
+    document.cookie = '__example=randomValue';
+    ```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js)
+* * *
+
+### <a id="set-constant"></a> 💥 set-constant
 
 Creates a constant property and assigns it one of the values from the predefined list.
 
