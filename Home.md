@@ -14,7 +14,7 @@
         * [debug-on-property-write](#debug-on-property-write)
         * [dir-string](#dir-string)
         * [disable-newtab-links](#disable-newtab-links)
-        * [googletagmanager-gtm-scriptlet](#googletagmanager-gtm)
+        * [googletagmanager-gtm](#googletagmanager-gtm-scriptlet)
         * [json-prune](#json-prune)
         * [log-addEventListener](#log-addEventListener)
         * [log-eval](#log-eval)
@@ -25,21 +25,21 @@
         * [prevent-addEventListener](#prevent-addEventListener)
         * [prevent-adfly](#prevent-adfly)
         * [prevent-bab](#prevent-bab)
-        * [prevent-fab-3.2.0-scriptlet](#prevent-fab-3.2.0)
-        * [prevent-popads-net-scriptlet](#prevent-popads-net)
+        * [prevent-fab-3.2.0](#prevent-fab-3.2.0-scriptlet)
+        * [prevent-popads-net](#prevent-popads-net-scriptlet)
         * [prevent-setInterval](#prevent-setInterval)
         * [prevent-setTimeout](#prevent-setTimeout)
         * [prevent-window-open](#prevent-window-open)
         * [remove-attr](#remove-attr)
         * [remove-cookie](#remove-cookie)
         * [set-constant](#set-constant)
-        * [set-popads-dummy-scriptlet](#set-popads-dummy)
+        * [set-popads-dummy](#set-popads-dummy-scriptlet)
 
     * [Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)
 * [Redirect resources](#redirect-resources)
     * [Syntax](#redirect-syntax)
     * [Available redirect resources](#available-resources)
-        * [set-popads-dummy-redirect](#set-popads-dummy)
+        * [set-popads-dummy](#set-popads-dummy-redirect)
 
     * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
 * [How to build](#how-to-build)
@@ -326,8 +326,8 @@ example.org#%#//scriptlet("dir-string"[, times])
 - `times` - optional, the number of times to call the `toString` method of the argument to `console.dir`
 
 **Example**
-Run 2 times
 ```
+! Run 2 times
 example.org#%#//scriptlet("dir-string", "2")
 ```
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js);
