@@ -14,42 +14,32 @@
         * [debug-on-property-write](#debug-on-property-write)
         * [dir-string](#dir-string)
         * [disable-newtab-links](#disable-newtab-links)
-        * [google-analytics-ga](#google-analytics-ga)
-        * [google-analytics](#google-analytics)
-        * [googlesyndication-adsbygoogle](#googlesyndication-adsbygoogle)
-        * [googletagmanager-gtm](#googletagmanager-gtm)
-        * [googletagservices-gpt](#googletagservices-gpt)
-        * [index](#index)
+        * [googletagmanager-gtm-scriptlet](#googletagmanager-gtm)
         * [json-prune](#json-prune)
         * [log-addEventListener](#log-addEventListener)
         * [log-eval](#log-eval)
         * [log-setInterval](#log-setInterval)
         * [log-setTimeout](#log-setTimeout)
         * [log](#log)
-        * [metrika-yandex-tag](#metrika-yandex-tag)
-        * [metrika-yandex-watch](#metrika-yandex-watch)
-        * [noeval](#noeval)
         * [nowebrtc](#nowebrtc)
         * [prevent-addEventListener](#prevent-addEventListener)
         * [prevent-adfly](#prevent-adfly)
         * [prevent-bab](#prevent-bab)
-        * [prevent-eval-if](#prevent-eval-if)
-        * [prevent-fab-3.2.0](#prevent-fab-3.2.0)
-        * [prevent-popads-net](#prevent-popads-net)
+        * [prevent-fab-3.2.0-scriptlet](#prevent-fab-3.2.0)
+        * [prevent-popads-net-scriptlet](#prevent-popads-net)
         * [prevent-setInterval](#prevent-setInterval)
         * [prevent-setTimeout](#prevent-setTimeout)
         * [prevent-window-open](#prevent-window-open)
         * [remove-attr](#remove-attr)
         * [remove-cookie](#remove-cookie)
-        * [scorecardresearch-beacon](#scorecardresearch-beacon)
         * [set-constant](#set-constant)
-        * [set-popads-dummy](#set-popads-dummy)
+        * [set-popads-dummy-scriptlet](#set-popads-dummy)
 
     * [Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)
 * [Redirect resources](#redirect-resources)
     * [Syntax](#redirect-syntax)
     * [Available redirect resources](#available-resources)
-        * [redirects](#redirects)
+        * [set-popads-dummy-redirect](#set-popads-dummy)
 
     * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
 * [How to build](#how-to-build)
@@ -142,7 +132,7 @@ example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>]
     ```html
     <script>alert("Hi, little world");</script>
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js);
 * * *
 
 ### <a id="abort-on-property-read"></a> ⚡️ abort-on-property-read
@@ -171,7 +161,7 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 ! Aborts script when it tries to access `navigator.language`
 example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js);
 * * *
 
 ### <a id="abort-on-property-write"></a> ⚡️ abort-on-property-write
@@ -198,7 +188,7 @@ example.org#%#//scriptlet("abort-on-property-write", <property>)
 utils.escape('<script></script>')
 // => '&lt;script&gt;&lt;/script&gt;'
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js);
 * * *
 
 ### <a id="adjust-setInterval"></a> ⚡️ adjust-setInterval
@@ -237,7 +227,7 @@ example.org#%#//scriptlet("adjust-setInterval"[, match [, interval[, boost]]])
     ```
     example.org#%#//scriptlet("adjust-setInterval", "example", "400", "2")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setInterval.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setInterval.js);
 * * *
 
 ### <a id="adjust-setTimeout"></a> ⚡️ adjust-setTimeout
@@ -276,7 +266,7 @@ example.org#%#//scriptlet("adjust-setTimeout"[, match [, timeout[, boost]]])
     ```
     example.org#%#//scriptlet("adjust-setTimeout", "example", "400", "2")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setTimeout.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setTimeout.js);
 * * *
 
 ### <a id="debug-current-inline-script"></a> ⚡️ debug-current-inline-script
@@ -290,7 +280,7 @@ This scriptlet is basically the same as [abort-current-inline-script](#abort-cur
 ! Aborts script when it tries to access `window.alert`
 example.org#%#//scriptlet("debug-current-inline-script", "alert")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js);
 * * *
 
 ### <a id="debug-on-property-read"></a> ⚡️ debug-on-property-read
@@ -304,7 +294,7 @@ This scriptlet is basically the same as [abort-on-property-read](#abort-on-prope
 ! Aborts script when it tries to access `window.alert`
 example.org#%#//scriptlet("debug-on-property-read", "alert")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-read.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-read.js);
 * * *
 
 ### <a id="debug-on-property-write"></a> ⚡️ debug-on-property-write
@@ -318,7 +308,7 @@ This scriptlet is basically the same as [abort-on-property-write](#abort-on-prop
 ! Aborts script when it tries to write in property `window.test`
 example.org#%#//scriptlet("debug-on-property-write", "test")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-write.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-write.js);
 * * *
 
 ### <a id="dir-string"></a> ⚡️ dir-string
@@ -340,7 +330,7 @@ Run 2 times
 ```
 example.org#%#//scriptlet("dir-string", "2")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js);
 * * *
 
 ### <a id="disable-newtab-links"></a> ⚡️ disable-newtab-links
@@ -354,10 +344,10 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#disable-newtab-linksjs-
 ```
 example.org#%#//scriptlet("disable-newtab-links")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/disable-newtab-links.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/disable-newtab-links.js);
 * * *
 
-### <a id="googletagmanager-gtm"></a> ⚡️ googletagmanager-gtm
+### <a id="googletagmanager-gtm-scriptlet"></a> ⚡️ googletagmanager-gtm
 
 Mocks Google Tag Manager API.
 
@@ -371,7 +361,7 @@ https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/
 ```
 example.org#%#//scriptlet("googletagmanager-gtm")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js);
 * * *
 
 ### <a id="json-prune"></a> ⚡️ json-prune
@@ -419,7 +409,7 @@ example.org#%#//scriptlet("json-prune"[, propsToRemove [, obligatoryProps]])
     ```
     example.org#%#//scriptlet("json-prune")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/json-prune.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/json-prune.js);
 * * *
 
 ### <a id="log-addEventListener"></a> ⚡️ log-addEventListener
@@ -433,7 +423,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-logger
 ```
 example.org#%#//scriptlet("log-addEventListener")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js);
 * * *
 
 ### <a id="log-eval"></a> ⚡️ log-eval
@@ -444,7 +434,7 @@ Logs all `eval()` or `new Function()` calls to the console
 ```
 example.org#%#//scriptlet("log-eval")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js);
 * * *
 
 ### <a id="log-setInterval"></a> ⚡️ log-setInterval
@@ -458,7 +448,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-loggerjs-
 ```
 example.org#%#//scriptlet("log-setInterval")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js);
 * * *
 
 ### <a id="log-setTimeout"></a> ⚡️ log-setTimeout
@@ -472,7 +462,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#settimeout-loggerjs-
 ```
 example.org#%#//scriptlet("log-setTimeout")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setTimeout.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setTimeout.js);
 * * *
 
 ### <a id="log"></a> ⚡️ log
@@ -483,7 +473,7 @@ This scriptlet can be helpful for debugging and troubleshooting other scriptlets
 ```
 example.org#%#//scriptlet("log", "arg1", "arg2")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js);
 * * *
 
 ### <a id="nowebrtc"></a> ⚡️ nowebrtc
@@ -497,7 +487,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#nowebrtcjs-
 ```
 example.org#%#//scriptlet("nowebrtc")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js);
 * * *
 
 ### <a id="prevent-addEventListener"></a> ⚡️ prevent-addEventListener
@@ -533,7 +523,7 @@ example.org#%#//scriptlet("prevent-addEventListener"[, eventSearch[, functionSea
         window.test = 'searchString';
     });
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js);
 * * *
 
 ### <a id="prevent-adfly"></a> ⚡️ prevent-adfly
@@ -547,7 +537,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#adfly-defuserjs-
 ```
 example.org#%#//scriptlet("prevent-adfly")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js);
 * * *
 
 ### <a id="prevent-bab"></a> ⚡️ prevent-bab
@@ -561,10 +551,10 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#bab-defuserjs-
 ```
 example.org#%#//scriptlet("prevent-bab")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js);
 * * *
 
-### <a id="prevent-fab-3.2.0"></a> ⚡️ prevent-fab-3.2.0
+### <a id="prevent-fab-3.2.0-scriptlet"></a> ⚡️ prevent-fab-3.2.0
 
 Prevents execution of the FAB script v3.2.0
 
@@ -575,10 +565,10 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#fuckadblockjs-320-
 ```
 example.org#%#//scriptlet("prevent-fab-3.2.0")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js);
 * * *
 
-### <a id="prevent-popads-net"></a> ⚡️ prevent-popads-net
+### <a id="prevent-popads-net-scriptlet"></a> ⚡️ prevent-popads-net
 
 Aborts on property write (PopAds, popns), throws reference error with random id
 
@@ -589,7 +579,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#popadsnetjs-
 ```
 example.org#%#//scriptlet("prevent-popads-net")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js);
 * * *
 
 ### <a id="prevent-setInterval"></a> ⚡️ prevent-setInterval
@@ -633,7 +623,7 @@ example.org#%#//scriptlet("prevent-setInterval"[, <search>[, <interval>]])
         window.test = "value";
     }, 100);
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js);
 * * *
 
 ### <a id="prevent-setTimeout"></a> ⚡️ prevent-setTimeout
@@ -677,7 +667,7 @@ example.org#%#//scriptlet("prevent-setTimeout"[, <search>[, <delay>]])
         window.test = "value";
     }, 100);
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js);
 * * *
 
 ### <a id="prevent-window-open"></a> ⚡️ prevent-window-open
@@ -717,7 +707,7 @@ example.org#%#//scriptlet("prevent-window-open"[, <match>[, <search>]])
 ```
     example.org#%#//scriptlet("prevent-window-open", "0", "example")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js);
 * * *
 
 ### <a id="remove-attr"></a> ⚡️ remove-attr
@@ -765,7 +755,7 @@ example.org#%#//scriptlet("remove-attr", attrs[, selector])
         <div class="inner">Some text</div>
     </div>
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-attr.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-attr.js);
 * * *
 
 ### <a id="remove-cookie"></a> ⚡️ remove-cookie
@@ -798,7 +788,7 @@ example.org#%#//scriptlet("remove-cookie"[, match])
     ```javascript
     document.cookie = '__example=randomValue';
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js);
 * * *
 
 ### <a id="set-constant"></a> ⚡️ set-constant
@@ -837,12 +827,12 @@ example.org#%#//scriptlet("set-constant", "firstConst", "false")
 ! window.secondConst() === true // call to the secondConst will return true
 example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js);
 * * *
 
-### <a id="set-popads-dummy"></a> ⚡️ set-popads-dummy
+### <a id="set-popads-dummy-scriptlet"></a> ⚡️ set-popads-dummy
 
-Sets static properties PopAds and popns.
+!!!!!!!!!!!!!!!!!!!! scriptlet scriptlet scriptlet --- Sets static properties PopAds and popns.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
@@ -851,7 +841,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
 ```
 example.org#%#//scriptlet("set-popads-dummy")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js);
 * * *
 
 
@@ -876,6 +866,20 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 > uBlock Origin specifies additional resource name `none` that can disable other redirect rules. AdGuard does not support it, use `$badfilter` to disable specific rules.
 
 ## <a id="available-resources"></a> Available redirect resources
+### <a id="set-popads-dummy-redirect"></a> ⚡️ set-popads-dummy
+
+!!!!!!!!!!!!!!!!!!!! redirect redirect redirect --- Sets static properties PopAds and popns.
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
+
+**Syntax**
+```
+example.org#%#//scriptlet("set-popads-dummy")
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js);
+* * *
+
 
 ## <a id="how-to-build"></a> How to build
 
