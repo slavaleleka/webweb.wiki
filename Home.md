@@ -14,17 +14,24 @@
         * [debug-on-property-write](#debug-on-property-write)
         * [dir-string](#dir-string)
         * [disable-newtab-links](#disable-newtab-links)
+        * [google-analytics-ga](#google-analytics-ga-scriptlet)
+        * [google-analytics](#google-analytics-scriptlet)
+        * [googlesyndication-adsbygoogle](#googlesyndication-adsbygoogle-scriptlet)
         * [googletagmanager-gtm](#googletagmanager-gtm-scriptlet)
+        * [googletagservices-gpt](#googletagservices-gpt-scriptlet)
         * [json-prune](#json-prune)
         * [log-addEventListener](#log-addEventListener)
         * [log-eval](#log-eval)
         * [log-setInterval](#log-setInterval)
         * [log-setTimeout](#log-setTimeout)
         * [log](#log)
+        * [metrika-yandex-tag](#metrika-yandex-tag-scriptlet)
+        * [metrika-yandex-watch](#metrika-yandex-watch-scriptlet)
         * [nowebrtc](#nowebrtc)
         * [prevent-addEventListener](#prevent-addEventListener)
         * [prevent-adfly](#prevent-adfly)
         * [prevent-bab](#prevent-bab)
+        * [prevent-eval-if](#prevent-eval-if)
         * [prevent-fab-3.2.0](#prevent-fab-3.2.0-scriptlet)
         * [prevent-popads-net](#prevent-popads-net-scriptlet)
         * [prevent-setInterval](#prevent-setInterval)
@@ -32,6 +39,7 @@
         * [prevent-window-open](#prevent-window-open)
         * [remove-attr](#remove-attr)
         * [remove-cookie](#remove-cookie)
+        * [scorecardresearch-beacon](#scorecardresearch-beacon-scriptlet)
         * [set-constant](#set-constant)
         * [set-popads-dummy](#set-popads-dummy-scriptlet)
 
@@ -39,6 +47,29 @@
 * [Redirect resources](#redirect-resources)
     * [Syntax](#redirect-syntax)
     * [Available redirect resources](#available-resources)
+        * [1x1-transparent.gif](#1x1-transparent)
+        * [2x2-transparent.png](#2x2-transparent)
+        * [3x2-transparent.png](#3x2-transparent)
+        * [32x32-transparent.png](#32x32-transparent)
+        * [noopframe](#noopframe)
+        * [noopcss](#noopcss)
+        * [noopjs](#noopcss)
+        * [nooptext](#nooptext)
+        * [noopvast-2.0](#noopvast-2-0)
+        * [noopvast-3.0](#noopvast-3-0)
+        * [noopmp3-0.1s](#noopmp3-01s)
+        * [noopmp4-1s](#noopmp4-1s)
+        * [google-analytics-ga](#google-analytics-ga-redirect)
+        * [google-analytics](#google-analytics-redirect)
+        * [googlesyndication-adsbygoogle](#googlesyndication-adsbygoogle-redirect)
+        * [googletagmanager-gtm](#googletagmanager-gtm-redirect)
+        * [googletagservices-gpt](#googletagservices-gpt-redirect)
+        * [metrika-yandex-tag](#metrika-yandex-tag-redirect)
+        * [metrika-yandex-watch](#metrika-yandex-watch-redirect)
+        * [noeval.js](#noeval.js)
+        * [prevent-fab-3.2.0](#prevent-fab-3.2.0-redirect)
+        * [prevent-popads-net](#prevent-popads-net-redirect)
+        * [scorecardresearch-beacon](#scorecardresearch-beacon-redirect)
         * [set-popads-dummy](#set-popads-dummy-redirect)
 
     * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
@@ -132,7 +163,7 @@ example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>]
     ```html
     <script>alert("Hi, little world");</script>
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
 * * *
 
 ### <a id="abort-on-property-read"></a> ⚡️ abort-on-property-read
@@ -161,7 +192,7 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 ! Aborts script when it tries to access `navigator.language`
 example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
 * * *
 
 ### <a id="abort-on-property-write"></a> ⚡️ abort-on-property-write
@@ -188,7 +219,7 @@ example.org#%#//scriptlet("abort-on-property-write", <property>)
 utils.escape('<script></script>')
 // => '&lt;script&gt;&lt;/script&gt;'
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
 * * *
 
 ### <a id="adjust-setInterval"></a> ⚡️ adjust-setInterval
@@ -227,7 +258,7 @@ example.org#%#//scriptlet("adjust-setInterval"[, match [, interval[, boost]]])
     ```
     example.org#%#//scriptlet("adjust-setInterval", "example", "400", "2")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setInterval.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setInterval.js)
 * * *
 
 ### <a id="adjust-setTimeout"></a> ⚡️ adjust-setTimeout
@@ -266,7 +297,7 @@ example.org#%#//scriptlet("adjust-setTimeout"[, match [, timeout[, boost]]])
     ```
     example.org#%#//scriptlet("adjust-setTimeout", "example", "400", "2")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setTimeout.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setTimeout.js)
 * * *
 
 ### <a id="debug-current-inline-script"></a> ⚡️ debug-current-inline-script
@@ -280,7 +311,7 @@ This scriptlet is basically the same as [abort-current-inline-script](#abort-cur
 ! Aborts script when it tries to access `window.alert`
 example.org#%#//scriptlet("debug-current-inline-script", "alert")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js)
 * * *
 
 ### <a id="debug-on-property-read"></a> ⚡️ debug-on-property-read
@@ -294,7 +325,7 @@ This scriptlet is basically the same as [abort-on-property-read](#abort-on-prope
 ! Aborts script when it tries to access `window.alert`
 example.org#%#//scriptlet("debug-on-property-read", "alert")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-read.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-read.js)
 * * *
 
 ### <a id="debug-on-property-write"></a> ⚡️ debug-on-property-write
@@ -308,7 +339,7 @@ This scriptlet is basically the same as [abort-on-property-write](#abort-on-prop
 ! Aborts script when it tries to write in property `window.test`
 example.org#%#//scriptlet("debug-on-property-write", "test")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-write.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-write.js)
 * * *
 
 ### <a id="dir-string"></a> ⚡️ dir-string
@@ -330,7 +361,7 @@ example.org#%#//scriptlet("dir-string"[, times])
 ! Run 2 times
 example.org#%#//scriptlet("dir-string", "2")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js)
 * * *
 
 ### <a id="disable-newtab-links"></a> ⚡️ disable-newtab-links
@@ -344,7 +375,58 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#disable-newtab-linksjs-
 ```
 example.org#%#//scriptlet("disable-newtab-links")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/disable-newtab-links.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/disable-newtab-links.js)
+* * *
+
+### <a id="google-analytics-ga-scriptlet"></a> ⚡️ google-analytics-ga
+
+Mocks old Google Analytics API.
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#google-analytics-redirect).\
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/google-analytics_ga.js
+
+**Syntax**
+```
+example.org#%#//scriptlet("google-analytics-ga")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics-ga.js)
+* * *
+
+### <a id="google-analytics-scriptlet"></a> ⚡️ google-analytics
+
+Mocks Google Analytics API.
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#google-analytics-redirect).\
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/google-analytics_analytics.js
+
+**Syntax**
+```
+example.org#%#//scriptlet("google-analytics")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics.js)
+* * *
+
+### <a id="googlesyndication-adsbygoogle-scriptlet"></a> ⚡️ googlesyndication-adsbygoogle
+
+Mocks Google AdSense API.
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#googlesyndication-adsbygoogle-redirect).
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googlesyndication_adsbygoogle.js
+
+**Syntax**
+```
+example.org#%#//scriptlet("googlesyndication-adsbygoogle")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googlesyndication-adsbygoogle.js)
 * * *
 
 ### <a id="googletagmanager-gtm-scriptlet"></a> ⚡️ googletagmanager-gtm
@@ -352,7 +434,7 @@ example.org#%#//scriptlet("disable-newtab-links")
 Mocks Google Tag Manager API.
 
 It is mostly used for `$redirect` rules.
-See [redirect description](#googletagmanager-gtm).
+See [redirect description](#googletagmanager-gtm-redirect).
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googletagmanager_gtm.js
@@ -361,7 +443,24 @@ https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/
 ```
 example.org#%#//scriptlet("googletagmanager-gtm")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js)
+* * *
+
+### <a id="googletagservices-gpt-scriptlet"></a> ⚡️ googletagservices-gpt
+
+Mocks Google Publisher Tag API
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#googletagmanager-gpt-redirect).
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googletagservices_gpt.js
+
+**Syntax**
+```
+example.org#%#//scriptlet("googletagservices-gpt")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagservices-gpt.js)
 * * *
 
 ### <a id="json-prune"></a> ⚡️ json-prune
@@ -409,7 +508,7 @@ example.org#%#//scriptlet("json-prune"[, propsToRemove [, obligatoryProps]])
     ```
     example.org#%#//scriptlet("json-prune")
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/json-prune.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/json-prune.js)
 * * *
 
 ### <a id="log-addEventListener"></a> ⚡️ log-addEventListener
@@ -423,7 +522,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-logger
 ```
 example.org#%#//scriptlet("log-addEventListener")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js)
 * * *
 
 ### <a id="log-eval"></a> ⚡️ log-eval
@@ -434,7 +533,7 @@ Logs all `eval()` or `new Function()` calls to the console
 ```
 example.org#%#//scriptlet("log-eval")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js)
 * * *
 
 ### <a id="log-setInterval"></a> ⚡️ log-setInterval
@@ -448,7 +547,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-loggerjs-
 ```
 example.org#%#//scriptlet("log-setInterval")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js)
 * * *
 
 ### <a id="log-setTimeout"></a> ⚡️ log-setTimeout
@@ -462,7 +561,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#settimeout-loggerjs-
 ```
 example.org#%#//scriptlet("log-setTimeout")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setTimeout.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setTimeout.js)
 * * *
 
 ### <a id="log"></a> ⚡️ log
@@ -473,7 +572,37 @@ This scriptlet can be helpful for debugging and troubleshooting other scriptlets
 ```
 example.org#%#//scriptlet("log", "arg1", "arg2")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js)
+* * *
+
+### <a id="metrika-yandex-tag-scriptlet"></a> ⚡️ metrika-yandex-tag
+
+Mocks Yandex Metrika API
+https://yandex.ru/support/metrica/objects/method-reference.html
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#scorecardresearch-beacon-redirect).
+
+**Syntax**
+```
+example.org#%#//scriptlet("metrika-yandex-tag")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-tag.js)
+* * *
+
+### <a id="metrika-yandex-watch-scriptlet"></a> ⚡️ metrika-yandex-watch
+
+Mocks the old Yandex Metrika API.
+https://yandex.ru/support/metrica/objects/_method-reference.html
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#scorecardresearch-beacon-redirect).
+
+**Syntax**
+```
+example.org#%#//scriptlet("metrika-yandex-watch")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-watch.js)
 * * *
 
 ### <a id="nowebrtc"></a> ⚡️ nowebrtc
@@ -487,7 +616,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#nowebrtcjs-
 ```
 example.org#%#//scriptlet("nowebrtc")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js)
 * * *
 
 ### <a id="prevent-addEventListener"></a> ⚡️ prevent-addEventListener
@@ -523,7 +652,7 @@ example.org#%#//scriptlet("prevent-addEventListener"[, eventSearch[, functionSea
         window.test = 'searchString';
     });
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js)
 * * *
 
 ### <a id="prevent-adfly"></a> ⚡️ prevent-adfly
@@ -537,7 +666,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#adfly-defuserjs-
 ```
 example.org#%#//scriptlet("prevent-adfly")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js)
 * * *
 
 ### <a id="prevent-bab"></a> ⚡️ prevent-bab
@@ -551,7 +680,24 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#bab-defuserjs-
 ```
 example.org#%#//scriptlet("prevent-bab")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js)
+* * *
+
+### <a id="prevent-eval-if"></a> ⚡️ prevent-eval-if
+
+Prevents page to use eval matching payload
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#noeval-ifjs-
+
+**Parameters**
+- `search` string or regexp matching stringified eval payload
+
+**Examples**
+```
+!
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-eval-if.js)
 * * *
 
 ### <a id="prevent-fab-3.2.0-scriptlet"></a> ⚡️ prevent-fab-3.2.0
@@ -565,7 +711,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#fuckadblockjs-320-
 ```
 example.org#%#//scriptlet("prevent-fab-3.2.0")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
 * * *
 
 ### <a id="prevent-popads-net-scriptlet"></a> ⚡️ prevent-popads-net
@@ -579,7 +725,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#popadsnetjs-
 ```
 example.org#%#//scriptlet("prevent-popads-net")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
 * * *
 
 ### <a id="prevent-setInterval"></a> ⚡️ prevent-setInterval
@@ -623,7 +769,7 @@ example.org#%#//scriptlet("prevent-setInterval"[, <search>[, <interval>]])
         window.test = "value";
     }, 100);
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js)
 * * *
 
 ### <a id="prevent-setTimeout"></a> ⚡️ prevent-setTimeout
@@ -667,7 +813,7 @@ example.org#%#//scriptlet("prevent-setTimeout"[, <search>[, <delay>]])
         window.test = "value";
     }, 100);
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js)
 * * *
 
 ### <a id="prevent-window-open"></a> ⚡️ prevent-window-open
@@ -707,7 +853,7 @@ example.org#%#//scriptlet("prevent-window-open"[, <match>[, <search>]])
 ```
     example.org#%#//scriptlet("prevent-window-open", "0", "example")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js)
 * * *
 
 ### <a id="remove-attr"></a> ⚡️ remove-attr
@@ -755,7 +901,7 @@ example.org#%#//scriptlet("remove-attr", attrs[, selector])
         <div class="inner">Some text</div>
     </div>
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-attr.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-attr.js)
 * * *
 
 ### <a id="remove-cookie"></a> ⚡️ remove-cookie
@@ -788,7 +934,24 @@ example.org#%#//scriptlet("remove-cookie"[, match])
     ```javascript
     document.cookie = '__example=randomValue';
     ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js)
+* * *
+
+### <a id="scorecardresearch-beacon-scriptlet"></a> ⚡️ scorecardresearch-beacon
+
+Mocks Scorecard Research API.
+
+It is mostly used for `$redirect` rules.
+See [redirect description](#scorecardresearch-beacon-redirect).
+
+Related UBO scriptlet:
+https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/scorecardresearch_beacon.js
+
+**Syntax**
+```
+example.org#%#//scriptlet("scorecardresearch-beacon")
+```
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/scorecardresearch-beacon.js)
 * * *
 
 ### <a id="set-constant"></a> ⚡️ set-constant
@@ -827,12 +990,12 @@ example.org#%#//scriptlet("set-constant", "firstConst", "false")
 ! window.secondConst() === true // call to the secondConst will return true
 example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
 * * *
 
 ### <a id="set-popads-dummy-scriptlet"></a> ⚡️ set-popads-dummy
 
-!!!!!!!!!!!!!!!!!!!! scriptlet scriptlet scriptlet --- Sets static properties PopAds and popns.
+Sets static properties PopAds and popns.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
@@ -841,7 +1004,7 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
 ```
 example.org#%#//scriptlet("set-popads-dummy")
 ```
-[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js);
+[Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
 * * *
 
 
@@ -866,18 +1029,254 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 > uBlock Origin specifies additional resource name `none` that can disable other redirect rules. AdGuard does not support it, use `$badfilter` to disable specific rules.
 
 ## <a id="available-resources"></a> Available redirect resources
+
+### <a id="1x1-transparent"></a> ⚡️ 1x1-transparent.gif
+
+**Example**
+```
+||example.org^$image,redirect=1x1-transparent.gif
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="2x2-transparent"></a> ⚡️ 2x2-transparent.png
+
+**Example**
+```
+||example.org^$image,redirect=2x2-transparent.png
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="3x2-transparent"></a> ⚡️ 3x2-transparent.png
+
+**Example**
+```
+||example.org^$image,redirect=3x2-transparent.png
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="32x32-transparent"></a> ⚡️ 32x32-transparent.png
+
+**Example**
+```
+||example.org^$image,redirect=32x32-transparent.png
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="noopframe"></a> ⚡️ noopframe
+
+**Example**
+```
+||example.com^$subdocument,redirect=noopframe,domain=example.org
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="noopcss"></a> ⚡️ noopcss
+
+**Example**
+```
+||example.org^$stylesheet,redirect=noopcss
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="noopjs"></a> ⚡️ noopjs
+
+**Example**
+```
+||example.org^$script,redirect=noopjs
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="nooptext"></a> ⚡️ nooptext
+
+**Example**
+```
+||example.org^$xmlhttprequest,redirect=nooptext
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+### <a id="noopvast-2-0"></a> ⚡️ noopvast-2.0
+
+Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serving_Template) response.
+
+**Example**
+```
+||example.org^$xmlhttprequest,redirect=noopvast-2.0
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+### <a id="noopvast-3-0"></a> ⚡️ noopvast-3.0
+
+Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serving_Template) response.
+
+**Example**
+```
+||example.org^$xmlhttprequest,redirect=noopvast-3.0
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="noopmp3-01s"></a> ⚡️ noopmp3-0.1s
+
+**Example**
+```
+||example.org^$media,redirect=noopmp3-0.1s
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+
+
+### <a id="noopmp4-1s"></a> ⚡️ noopmp4-1s
+
+**Example**
+```
+||example.org^$media,redirect=noopmp4-1s
+```
+[Redirect source](./src/redirects/static-redirects.yml)
+### <a id="google-analytics-ga-redirect"></a> ⚡️ google-analytics-ga
+
+Mocks old Google Analytics API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=google-analytics-ga
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics-ga.js)
+* * *
+
+### <a id="google-analytics-redirect"></a> ⚡️ google-analytics
+
+Mocks Google Analytics API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=google-analytics
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics.js)
+* * *
+
+### <a id="googlesyndication-adsbygoogle-redirect"></a> ⚡️ googlesyndication-adsbygoogle
+
+Mocks Google AdSense API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=googlesyndication-adsbygoogle
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googlesyndication-adsbygoogle.js)
+* * *
+
+### <a id="googletagmanager-gtm-redirect"></a> ⚡️ googletagmanager-gtm
+
+Mocks Google Tag Manager API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=googletagmanager-gtm
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js)
+* * *
+
+### <a id="googletagservices-gpt-redirect"></a> ⚡️ googletagservices-gpt
+
+Mocks Google Publisher Tag API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=googletagservices-gpt
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googletagservices-gpt.js)
+* * *
+
+### <a id="metrika-yandex-tag-redirect"></a> ⚡️ metrika-yandex-tag
+
+Mocks Yandex Metrika API.
+https://yandex.ru/support/metrica/objects/method-reference.html
+
+**Example**
+```
+||example.org/index.js$script,redirect=metrika-yandex-watch
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-tag.js)
+* * *
+
+### <a id="metrika-yandex-watch-redirect"></a> ⚡️ metrika-yandex-watch
+
+Mocks the old Yandex Metrika API.
+https://yandex.ru/support/metrica/objects/_method-reference.html
+
+**Example**
+```
+||example.org/index.js$script,redirect=metrika-yandex-watch
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-watch.js)
+* * *
+
+### <a id="noeval.js"></a> ⚡️ noeval.js
+
+Redirects request to the source which sets static properties to PopAds and popns objects
+
+Prevents page to use eval.
+Notifies about attempts in the console
+
+Related UBO scriptlets:
+https://github.com/gorhill/uBlock/wiki/Resources-Library#noevaljs-
+https://github.com/gorhill/uBlock/wiki/Resources-Library#silent-noevaljs-
+
+**Example**
+```
+||example.org/index.js$script,redirect=noeval.js
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/noeval.js)
+* * *
+
+### <a id="prevent-fab-3.2.0-redirect"></a> ⚡️ prevent-fab-3.2.0
+
+Redirects fuckadblock script to the source js file
+
+**Example**
+```
+\*\/fuckadblock-$script,redirect=prevent-fab-3.2.0
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
+* * *
+
+### <a id="prevent-popads-net-redirect"></a> ⚡️ prevent-popads-net
+
+Redirects request to the source which sets static properties to PopAds and popns objects
+
+**Example**
+```
+||popads.net/pop.js$script,redirect=prevent-popads-net
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
+* * *
+
+### <a id="scorecardresearch-beacon-redirect"></a> ⚡️ scorecardresearch-beacon
+
+Mocks Scorecard Research API.
+
+**Example**
+```
+||example.org/index.js$script,redirect=scorecardresearch-beacon
+```
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/scorecardresearch-beacon.js)
+* * *
+
 ### <a id="set-popads-dummy-redirect"></a> ⚡️ set-popads-dummy
 
-!!!!!!!!!!!!!!!!!!!! redirect redirect redirect --- Sets static properties PopAds and popns.
+Redirects request to the source which sets static properties to PopAds and popns objectss
 
-Related UBO scriptlet:
-https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
-
-**Syntax**
+**Example**
 ```
-example.org#%#//scriptlet("set-popads-dummy")
+||popads.net^$script,redirect=set-popads-dummy,domain=example.org
 ```
-[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js);
+[Redirect source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
 * * *
 
 
