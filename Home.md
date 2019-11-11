@@ -1037,7 +1037,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$image,redirect=1x1-transparent.gif
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="2x2-transparent"></a> ⚡️ 2x2-transparent.png
 
@@ -1046,7 +1046,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$image,redirect=2x2-transparent.png
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="3x2-transparent"></a> ⚡️ 3x2-transparent.png
 
@@ -1055,7 +1055,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$image,redirect=3x2-transparent.png
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="32x32-transparent"></a> ⚡️ 32x32-transparent.png
 
@@ -1064,7 +1064,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$image,redirect=32x32-transparent.png
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="noopframe"></a> ⚡️ noopframe
 
@@ -1073,7 +1073,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.com^$subdocument,redirect=noopframe,domain=example.org
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="noopcss"></a> ⚡️ noopcss
 
@@ -1082,7 +1082,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$stylesheet,redirect=noopcss
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="noopjs"></a> ⚡️ noopjs
 
@@ -1091,7 +1091,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$script,redirect=noopjs
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="nooptext"></a> ⚡️ nooptext
 
@@ -1100,6 +1100,7 @@ The value of the `$redirect` modifier must be the name of the resource, that wil
 ||example.org^$xmlhttprequest,redirect=nooptext
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
+* * *
 
 ### <a id="noopvast-2-0"></a> ⚡️ noopvast-2.0
 
@@ -1110,6 +1111,7 @@ Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serv
 ||example.org^$xmlhttprequest,redirect=noopvast-2.0
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
+* * *
 
 ### <a id="noopvast-3-0"></a> ⚡️ noopvast-3.0
 
@@ -1120,7 +1122,7 @@ Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serv
 ||example.org^$xmlhttprequest,redirect=noopvast-3.0
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="noopmp3-01s"></a> ⚡️ noopmp3-0.1s
 
@@ -1129,7 +1131,7 @@ Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serv
 ||example.org^$media,redirect=noopmp3-0.1s
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
-
+* * *
 
 ### <a id="noopmp4-1s"></a> ⚡️ noopmp4-1s
 
@@ -1138,6 +1140,8 @@ Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serv
 ||example.org^$media,redirect=noopmp4-1s
 ```
 [Redirect source](./src/redirects/static-redirects.yml)
+* * *
+
 ### <a id="google-analytics-ga-redirect"></a> ⚡️ google-analytics-ga
 
 Mocks old Google Analytics API.
