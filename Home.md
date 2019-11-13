@@ -109,10 +109,10 @@ This rule applies the `abort-on-property-read` scriptlet on all pages of `exampl
 
 This is a list of scriptlets supported by AdGuard. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. You can check out the [compatibility table](./wiki/compatibility-table.md).
 
-### <a id="abort-current-inline-script"></a> ⚡️ abort-current-inline-script
+### &lt;a id&#x3D;&quot;abort-current-inline-script&quot;&gt;&lt;/a&gt; ⚡️ abort-current-inline-script
 
 Aborts an inline script when it attempts to **read** the specified property
-AND when the contents of the `<script>` element contains the specified
+AND when the contents of the &#x60;&lt;script&gt;&#x60; element contains the specified
 text or matches the regular expression.
 
 Related UBO scriptlet:
@@ -122,51 +122,51 @@ Related ABP source:
 https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L928
 
 **Syntax**
-```
-example.org#%#//scriptlet("abort-current-inline-script", <property> [, <search>])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;abort-current-inline-script&quot;, &lt;property&gt; [, &lt;search&gt;])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-- `search` (optional) string or regular expression that must match the inline script contents. If not set, abort all inline scripts which are trying to access the specified property.
+- &#x60;property&#x60; (required) path to a property (joined with &#x60;.&#x60; if needed). The property must be attached to &#x60;window&#x60;.
+- &#x60;search&#x60; (optional) string or regular expression that must match the inline script contents. If not set, abort all inline scripts which are trying to access the specified property.
 
 **Examples**
-1. Aborts all inline scripts trying to access `window.alert`
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert")
-    ```
+1. Aborts all inline scripts trying to access &#x60;window.alert&#x60;
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;abort-current-inline-script&quot;, &quot;alert&quot;)
+    &#x60;&#x60;&#x60;
 
-2. Aborts inline scripts which are trying to access `window.alert` and contain `Hello, world`.
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert", "Hello, world")
-    ```
+2. Aborts inline scripts which are trying to access &#x60;window.alert&#x60; and contain &#x60;Hello, world&#x60;.
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;abort-current-inline-script&quot;, &quot;alert&quot;, &quot;Hello, world&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the following script will be aborted
-    ```html
-    <script>alert("Hello, world");</script>
-    ```
+    &#x60;&#x60;&#x60;html
+    &lt;script&gt;alert(&quot;Hello, world&quot;);&lt;/script&gt;
+    &#x60;&#x60;&#x60;
 
-3. Aborts inline scripts which are trying to access `window.alert` and match this regexp: `/Hello.+world/`.
-    ```
-    example.org#%#//scriptlet("abort-current-inline-script", "alert", "/Hello.+world/")
-    ```
+3. Aborts inline scripts which are trying to access &#x60;window.alert&#x60; and match this regexp: &#x60;/Hello.+world/&#x60;.
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;abort-current-inline-script&quot;, &quot;alert&quot;, &quot;/Hello.+world/&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the following scripts will be aborted:
-    ```html
-    <script>alert("Hello, big world");</script>
-    ```
-    ```html
-    <script>alert("Hello, little world");</script>
-    ```
+    &#x60;&#x60;&#x60;html
+    &lt;script&gt;alert(&quot;Hello, big world&quot;);&lt;/script&gt;
+    &#x60;&#x60;&#x60;
+    &#x60;&#x60;&#x60;html
+    &lt;script&gt;alert(&quot;Hello, little world&quot;);&lt;/script&gt;
+    &#x60;&#x60;&#x60;
 
     This script will not be aborted:
-    ```html
-    <script>alert("Hi, little world");</script>
-    ```
+    &#x60;&#x60;&#x60;html
+    &lt;script&gt;alert(&quot;Hi, little world&quot;);&lt;/script&gt;
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-current-inline-script.js)
 * * *
 
-### <a id="abort-on-property-read"></a> ⚡️ abort-on-property-read
+### &lt;a id&#x3D;&quot;abort-on-property-read&quot;&gt;&lt;/a&gt; ⚡️ abort-on-property-read
 
 Aborts a script when it attempts to **read** the specified property.
 
@@ -177,25 +177,25 @@ Related ABP source:
 https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L864
 
 **Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-read", <property>)
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;abort-on-property-read&quot;, &lt;property&gt;)
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+- &#x60;property&#x60; (required) path to a property (joined with &#x60;.&#x60; if needed). The property must be attached to &#x60;window&#x60;.
 
 **Examples**
-```
-! Aborts script when it tries to access `window.alert`
-example.org#%#//scriptlet("abort-on-property-read", "alert")
+&#x60;&#x60;&#x60;
+! Aborts script when it tries to access &#x60;window.alert&#x60;
+example.org#%#//scriptlet(&quot;abort-on-property-read&quot;, &quot;alert&quot;)
 
-! Aborts script when it tries to access `navigator.language`
-example.org#%#//scriptlet("abort-on-property-read", "navigator.language")
-```
+! Aborts script when it tries to access &#x60;navigator.language&#x60;
+example.org#%#//scriptlet(&quot;abort-on-property-read&quot;, &quot;navigator.language&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-read.js)
 * * *
 
-### <a id="abort-on-property-write"></a> ⚡️ abort-on-property-write
+### &lt;a id&#x3D;&quot;abort-on-property-write&quot;&gt;&lt;/a&gt; ⚡️ abort-on-property-write
 
 Aborts a script when it attempts to **write** the specified property.
 
@@ -206,23 +206,23 @@ Related ABP source:
 https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L896
 
 **Syntax**
-```
-example.org#%#//scriptlet("abort-on-property-write", <property>)
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;abort-on-property-write&quot;, &lt;property&gt;)
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
+- &#x60;property&#x60; (required) path to a property (joined with &#x60;.&#x60; if needed). The property must be attached to &#x60;window&#x60;.
 
 **Examples**
-```
-! Aborts all inline scripts trying to access `window.alert`
-utils.escape('<script></script>')
-// => '&lt;script&gt;&lt;/script&gt;'
-```
+&#x60;&#x60;&#x60;
+! Aborts all inline scripts trying to access &#x60;window.alert&#x60;
+utils.escape(&#x27;&lt;script&gt;&lt;/script&gt;&#x27;)
+// &#x3D;&gt; &#x27;&amp;lt;script&amp;gt;&amp;lt;/script&amp;gt;&#x27;
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/abort-on-property-write.js)
 * * *
 
-### <a id="adjust-setInterval"></a> ⚡️ adjust-setInterval
+### &lt;a id&#x3D;&quot;adjust-setInterval&quot;&gt;&lt;/a&gt; ⚡️ adjust-setInterval
 
 Adjusts interval for specified setInterval() callbacks.
 
@@ -230,38 +230,38 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#nano-setinterval-boosterjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("adjust-setInterval"[, match [, interval[, boost]]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;adjust-setInterval&quot;[, match [, interval[, boost]]])
+&#x60;&#x60;&#x60;
 
-- `match` - optional, string/regular expression, matching in stringified callback function
-- `interval` - optional, defaults to 1000, decimal integer, matching interval
-- `boost` - optional, default to 0.05, float, capped at 50 times for up and down, interval multiplier
+- &#x60;match&#x60; - optional, string/regular expression, matching in stringified callback function
+- &#x60;interval&#x60; - optional, defaults to 1000, decimal integer, matching interval
+- &#x60;boost&#x60; - optional, default to 0.05, float, capped at 50 times for up and down, interval multiplier
 
 **Examples**
 1. Adjust all setInterval() x20 times where interval equal 1000ms:
-    ```
-    example.org#%#//scriptlet("adjust-setInterval")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setInterval&quot;)
+    &#x60;&#x60;&#x60;
 
-2. Adjust all setInterval() x20 times where callback mathed with `example` and interval equal 1000ms
-    ```
-    example.org#%#//scriptlet("adjust-setInterval", "example")
-    ```
+2. Adjust all setInterval() x20 times where callback mathed with &#x60;example&#x60; and interval equal 1000ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setInterval&quot;, &quot;example&quot;)
+    &#x60;&#x60;&#x60;
 
-3. Adjust all setInterval() x20 times where callback mathed with `example` and interval equal 400ms
-    ```
-    example.org#%#//scriptlet("adjust-setInterval", "example", "400")
-    ```
+3. Adjust all setInterval() x20 times where callback mathed with &#x60;example&#x60; and interval equal 400ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setInterval&quot;, &quot;example&quot;, &quot;400&quot;)
+    &#x60;&#x60;&#x60;
 
-4. Slow down setInterval() x2 times where callback matched with `example` and interval equal 400ms
-    ```
-    example.org#%#//scriptlet("adjust-setInterval", "example", "400", "2")
-    ```
+4. Slow down setInterval() x2 times where callback matched with &#x60;example&#x60; and interval equal 400ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setInterval&quot;, &quot;example&quot;, &quot;400&quot;, &quot;2&quot;)
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setInterval.js)
 * * *
 
-### <a id="adjust-setTimeout"></a> ⚡️ adjust-setTimeout
+### &lt;a id&#x3D;&quot;adjust-setTimeout&quot;&gt;&lt;/a&gt; ⚡️ adjust-setTimeout
 
 Adjusts timeout for specified setTimout() callbacks.
 
@@ -269,249 +269,249 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#nano-settimeout-boosterjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("adjust-setTimeout"[, match [, timeout[, boost]]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;adjust-setTimeout&quot;[, match [, timeout[, boost]]])
+&#x60;&#x60;&#x60;
 
-- `match` - optional, string/regular expression, matching in stringified callback function
-- `timeout` - optional, defaults to 1000, decimal integer, matching interval
-- `boost` - optional, default to 0.05, float, capped at 50 times for up and down, interval multiplier
+- &#x60;match&#x60; - optional, string/regular expression, matching in stringified callback function
+- &#x60;timeout&#x60; - optional, defaults to 1000, decimal integer, matching interval
+- &#x60;boost&#x60; - optional, default to 0.05, float, capped at 50 times for up and down, interval multiplier
 
 **Examples**
 1. Adjust all setTimeout() x20 times where interval equal 1000ms:
-    ```
-    example.org#%#//scriptlet("adjust-setTimeout")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setTimeout&quot;)
+    &#x60;&#x60;&#x60;
 
-2. Adjust all setTimeout() x20 times where callback mathed with `example` and interval equal 1000ms
-    ```
-    example.org#%#//scriptlet("adjust-setTimeout", "example")
-    ```
+2. Adjust all setTimeout() x20 times where callback mathed with &#x60;example&#x60; and interval equal 1000ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setTimeout&quot;, &quot;example&quot;)
+    &#x60;&#x60;&#x60;
 
-3. Adjust all setTimeout() x20 times where callback mathed with `example` and interval equal 400ms
-    ```
-    example.org#%#//scriptlet("adjust-setTimeout", "example", "400")
-    ```
+3. Adjust all setTimeout() x20 times where callback mathed with &#x60;example&#x60; and interval equal 400ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setTimeout&quot;, &quot;example&quot;, &quot;400&quot;)
+    &#x60;&#x60;&#x60;
 
-4. Slow down setTimeout() x2 times where callback matched with `example` and interval equal 400ms
-    ```
-    example.org#%#//scriptlet("adjust-setTimeout", "example", "400", "2")
-    ```
+4. Slow down setTimeout() x2 times where callback matched with &#x60;example&#x60; and interval equal 400ms
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;adjust-setTimeout&quot;, &quot;example&quot;, &quot;400&quot;, &quot;2&quot;)
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/adjust-setTimeout.js)
 * * *
 
-### <a id="debug-current-inline-script"></a> ⚡️ debug-current-inline-script
+### &lt;a id&#x3D;&quot;debug-current-inline-script&quot;&gt;&lt;/a&gt; ⚡️ debug-current-inline-script
 
 This scriptlet is basically the same as [abort-current-inline-script](#abort-current-inline-script), but instead of aborting it starts the debugger.
 
 **It is not supposed to be used in production filter lists!**
 
 **Syntax**
-```
-! Aborts script when it tries to access `window.alert`
-example.org#%#//scriptlet("debug-current-inline-script", "alert")
-```
+&#x60;&#x60;&#x60;
+! Aborts script when it tries to access &#x60;window.alert&#x60;
+example.org#%#//scriptlet(&quot;debug-current-inline-script&quot;, &quot;alert&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-current-inline-script.js)
 * * *
 
-### <a id="debug-on-property-read"></a> ⚡️ debug-on-property-read
+### &lt;a id&#x3D;&quot;debug-on-property-read&quot;&gt;&lt;/a&gt; ⚡️ debug-on-property-read
 
 This scriptlet is basically the same as [abort-on-property-read](#abort-on-property-read), but instead of aborting it starts the debugger.
 
 **It is not supposed to be used in production filter lists!**
 
 **Syntax**
-```
-! Aborts script when it tries to access `window.alert`
-example.org#%#//scriptlet("debug-on-property-read", "alert")
-```
+&#x60;&#x60;&#x60;
+! Aborts script when it tries to access &#x60;window.alert&#x60;
+example.org#%#//scriptlet(&quot;debug-on-property-read&quot;, &quot;alert&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-read.js)
 * * *
 
-### <a id="debug-on-property-write"></a> ⚡️ debug-on-property-write
+### &lt;a id&#x3D;&quot;debug-on-property-write&quot;&gt;&lt;/a&gt; ⚡️ debug-on-property-write
 
 This scriptlet is basically the same as [abort-on-property-write](#abort-on-property-write), but instead of aborting it starts the debugger.
 
 **It is not supposed to be used in production filter lists!**
 
 **Syntax**
-```
-! Aborts script when it tries to write in property `window.test`
-example.org#%#//scriptlet("debug-on-property-write", "test")
-```
+&#x60;&#x60;&#x60;
+! Aborts script when it tries to write in property &#x60;window.test&#x60;
+example.org#%#//scriptlet(&quot;debug-on-property-write&quot;, &quot;test&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/debug-on-property-write.js)
 * * *
 
-### <a id="dir-string"></a> ⚡️ dir-string
+### &lt;a id&#x3D;&quot;dir-string&quot;&gt;&lt;/a&gt; ⚡️ dir-string
 
-Wraps the `console.dir` API to call the `toString` method of the argument.
+Wraps the &#x60;console.dir&#x60; API to call the &#x60;toString&#x60; method of the argument.
 There are several adblock circumvention systems that detect browser devtools and hide themselves. Therefore, if we force them to think that devtools are open (using this scrciptlet), it will automatically disable the adblock circumvention script.
 
 Related ABP source:
 https://github.com/adblockplus/adblockpluscore/blob/6b2a309054cc23432102b85d13f12559639ef495/lib/content/snippets.js#L766
 
 **Syntax**
-```
-example.org#%#//scriptlet("dir-string"[, times])
-```
-- `times` - optional, the number of times to call the `toString` method of the argument to `console.dir`
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;dir-string&quot;[, times])
+&#x60;&#x60;&#x60;
+- &#x60;times&#x60; - optional, the number of times to call the &#x60;toString&#x60; method of the argument to &#x60;console.dir&#x60;
 
 **Example**
-```
+&#x60;&#x60;&#x60;
 ! Run 2 times
-example.org#%#//scriptlet("dir-string", "2")
-```
+example.org#%#//scriptlet(&quot;dir-string&quot;, &quot;2&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/dir-string.js)
 * * *
 
-### <a id="disable-newtab-links"></a> ⚡️ disable-newtab-links
+### &lt;a id&#x3D;&quot;disable-newtab-links&quot;&gt;&lt;/a&gt; ⚡️ disable-newtab-links
 
-Prevents opening new tabs and windows if there is `target` attribute in element.
+Prevents opening new tabs and windows if there is &#x60;target&#x60; attribute in element.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#disable-newtab-linksjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("disable-newtab-links")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;disable-newtab-links&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/disable-newtab-links.js)
 * * *
 
-### <a id="google-analytics-ga-scriptlet"></a> ⚡️ google-analytics-ga
+### &lt;a id&#x3D;&quot;google-analytics-ga-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ google-analytics-ga
 
 Mocks old Google Analytics API.
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#google-analytics-redirect).\
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/google-analytics_ga.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("google-analytics-ga")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;google-analytics-ga&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics-ga.js)
 * * *
 
-### <a id="google-analytics-scriptlet"></a> ⚡️ google-analytics
+### &lt;a id&#x3D;&quot;google-analytics-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ google-analytics
 
 Mocks Google Analytics API.
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#google-analytics-redirect).\
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/google-analytics_analytics.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("google-analytics")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;google-analytics&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics.js)
 * * *
 
-### <a id="googlesyndication-adsbygoogle-scriptlet"></a> ⚡️ googlesyndication-adsbygoogle
+### &lt;a id&#x3D;&quot;googlesyndication-adsbygoogle-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ googlesyndication-adsbygoogle
 
 Mocks Google AdSense API.
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#googlesyndication-adsbygoogle-redirect).
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googlesyndication_adsbygoogle.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("googlesyndication-adsbygoogle")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;googlesyndication-adsbygoogle&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googlesyndication-adsbygoogle.js)
 * * *
 
-### <a id="googletagmanager-gtm-scriptlet"></a> ⚡️ googletagmanager-gtm
+### &lt;a id&#x3D;&quot;googletagmanager-gtm-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ googletagmanager-gtm
 
 Mocks Google Tag Manager API.
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#googletagmanager-gtm-redirect).
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googletagmanager_gtm.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("googletagmanager-gtm")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;googletagmanager-gtm&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js)
 * * *
 
-### <a id="googletagservices-gpt-scriptlet"></a> ⚡️ googletagservices-gpt
+### &lt;a id&#x3D;&quot;googletagservices-gpt-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ googletagservices-gpt
 
 Mocks Google Publisher Tag API
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#googletagmanager-gpt-redirect).
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/googletagservices_gpt.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("googletagservices-gpt")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;googletagservices-gpt&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/googletagservices-gpt.js)
 * * *
 
-### <a id="json-prune"></a> ⚡️ json-prune
+### &lt;a id&#x3D;&quot;json-prune&quot;&gt;&lt;/a&gt; ⚡️ json-prune
 
 Removes specified properties from the result of calling JSON.parse and returns the caller
 
 **Syntax**
-```
-example.org#%#//scriptlet("json-prune"[, propsToRemove [, obligatoryProps]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;json-prune&quot;[, propsToRemove [, obligatoryProps]])
+&#x60;&#x60;&#x60;
 
-- `propsToRemove` - string of space-separated properties to remove
-- `obligatoryProps` - optional, string of space-separated properties which must be all present for the pruning to occur
+- &#x60;propsToRemove&#x60; - string of space-separated properties to remove
+- &#x60;obligatoryProps&#x60; - optional, string of space-separated properties which must be all present for the pruning to occur
 
 **Examples**
-1. Removes property `example` from the results of JSON.parse call
-    ```
-    example.org#%#//scriptlet("json-prune", "example")
-    ```
+1. Removes property &#x60;example&#x60; from the results of JSON.parse call
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;json-prune&quot;, &quot;example&quot;)
+    &#x60;&#x60;&#x60;
 
-    For instance, the following call will return `{ one: 1}`
+    For instance, the following call will return &#x60;{ one: 1}&#x60;
 
-    ```html
-    JSON.parse('{"one":1,"example":true}')
-    ```
+    &#x60;&#x60;&#x60;html
+    JSON.parse(&#x27;{&quot;one&quot;:1,&quot;example&quot;:true}&#x27;)
+    &#x60;&#x60;&#x60;
 
 2. If there are no specified properties in the result of JSON.parse call, pruning will NOT occur
-    ```
-    example.org#%#//scriptlet("json-prune", "one", "obligatoryProp")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;json-prune&quot;, &quot;one&quot;, &quot;obligatoryProp&quot;)
+    &#x60;&#x60;&#x60;
 
-    For instance, the following call will return `{ one: 1, two: 2}`
+    For instance, the following call will return &#x60;{ one: 1, two: 2}&#x60;
 
-    ```html
-    JSON.parse('{"one":1,"two":2}')
-    ```
+    &#x60;&#x60;&#x60;html
+    JSON.parse(&#x27;{&quot;one&quot;:1,&quot;two&quot;:2}&#x27;)
+    &#x60;&#x60;&#x60;
 
 3. A property in a list of properties can be a chain of properties
 
-    ```
-    example.org#%#//scriptlet("json-prune", "a.b", "adpath.url.first")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;json-prune&quot;, &quot;a.b&quot;, &quot;adpath.url.first&quot;)
+    &#x60;&#x60;&#x60;
 
 4. Call with no arguments will log the current hostname and json payload at the console
-    ```
-    example.org#%#//scriptlet("json-prune")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;json-prune&quot;)
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/json-prune.js)
 * * *
 
-### <a id="log-addEventListener"></a> ⚡️ log-addEventListener
+### &lt;a id&#x3D;&quot;log-addEventListener&quot;&gt;&lt;/a&gt; ⚡️ log-addEventListener
 
 Logs all addEventListener calls to the console
 
@@ -519,24 +519,24 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-loggerjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("log-addEventListener")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;log-addEventListener&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-addEventListener.js)
 * * *
 
-### <a id="log-eval"></a> ⚡️ log-eval
+### &lt;a id&#x3D;&quot;log-eval&quot;&gt;&lt;/a&gt; ⚡️ log-eval
 
-Logs all `eval()` or `new Function()` calls to the console
+Logs all &#x60;eval()&#x60; or &#x60;new Function()&#x60; calls to the console
 
 **Syntax**
-```
-example.org#%#//scriptlet("log-eval")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;log-eval&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-eval.js)
 * * *
 
-### <a id="log-setInterval"></a> ⚡️ log-setInterval
+### &lt;a id&#x3D;&quot;log-setInterval&quot;&gt;&lt;/a&gt; ⚡️ log-setInterval
 
 Logs all setInterval calls to the console
 
@@ -544,13 +544,13 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-loggerjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("log-setInterval")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;log-setInterval&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setInterval.js)
 * * *
 
-### <a id="log-setTimeout"></a> ⚡️ log-setTimeout
+### &lt;a id&#x3D;&quot;log-setTimeout&quot;&gt;&lt;/a&gt; ⚡️ log-setTimeout
 
 Logs all setTimeout call to the console.
 
@@ -558,68 +558,68 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#settimeout-loggerjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("log-setTimeout")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;log-setTimeout&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log-setTimeout.js)
 * * *
 
-### <a id="log"></a> ⚡️ log
+### &lt;a id&#x3D;&quot;log&quot;&gt;&lt;/a&gt; ⚡️ log
 
 A simple scriptlet which only purpose is to print arguments to console.
 This scriptlet can be helpful for debugging and troubleshooting other scriptlets.
 **Example**
-```
-example.org#%#//scriptlet("log", "arg1", "arg2")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;log&quot;, &quot;arg1&quot;, &quot;arg2&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/log.js)
 * * *
 
-### <a id="metrika-yandex-tag-scriptlet"></a> ⚡️ metrika-yandex-tag
+### &lt;a id&#x3D;&quot;metrika-yandex-tag-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ metrika-yandex-tag
 
 Mocks Yandex Metrika API
 https://yandex.ru/support/metrica/objects/method-reference.html
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#scorecardresearch-beacon-redirect).
 
 **Syntax**
-```
-example.org#%#//scriptlet("metrika-yandex-tag")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;metrika-yandex-tag&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-tag.js)
 * * *
 
-### <a id="metrika-yandex-watch-scriptlet"></a> ⚡️ metrika-yandex-watch
+### &lt;a id&#x3D;&quot;metrika-yandex-watch-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ metrika-yandex-watch
 
 Mocks the old Yandex Metrika API.
 https://yandex.ru/support/metrica/objects/_method-reference.html
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#scorecardresearch-beacon-redirect).
 
 **Syntax**
-```
-example.org#%#//scriptlet("metrika-yandex-watch")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;metrika-yandex-watch&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-watch.js)
 * * *
 
-### <a id="nowebrtc"></a> ⚡️ nowebrtc
+### &lt;a id&#x3D;&quot;nowebrtc&quot;&gt;&lt;/a&gt; ⚡️ nowebrtc
 
-Disables WebRTC by overriding `RTCPeerConnection`. The overriden function will log every attempt to create a new connection.
+Disables WebRTC by overriding &#x60;RTCPeerConnection&#x60;. The overriden function will log every attempt to create a new connection.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#nowebrtcjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("nowebrtc")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;nowebrtc&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/nowebrtc.js)
 * * *
 
-### <a id="prevent-addEventListener"></a> ⚡️ prevent-addEventListener
+### &lt;a id&#x3D;&quot;prevent-addEventListener&quot;&gt;&lt;/a&gt; ⚡️ prevent-addEventListener
 
 Prevents adding event listeners for the specified events and callbacks.
 
@@ -627,35 +627,35 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#addeventlistener-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-addEventListener"[, eventSearch[, functionSearch]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-addEventListener&quot;[, eventSearch[, functionSearch]])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `eventSearch` (optional) String or regex matching the event name. If not specified, the scriptlets prevents all event listeners.
-- `functionSearch` (optional) String or regex matching the event listener function body. If not set, the scriptlet prevents all event listeners with event name matching `eventSearch`.
+- &#x60;eventSearch&#x60; (optional) String or regex matching the event name. If not specified, the scriptlets prevents all event listeners.
+- &#x60;functionSearch&#x60; (optional) String or regex matching the event listener function body. If not set, the scriptlet prevents all event listeners with event name matching &#x60;eventSearch&#x60;.
 
 **Examples**
-1. Prevent all `click` listeners:
-```
-    example.org#%#//scriptlet("prevent-addEventListener", "click")
-```
+1. Prevent all &#x60;click&#x60; listeners:
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-addEventListener&quot;, &quot;click&quot;)
+&#x60;&#x60;&#x60;
 
-2. Prevent 'click' listeners with the callback body containing `searchString`.
-```
-    example.org#%#//scriptlet("prevent-addEventListener", "click", "searchString")
-```
+2. Prevent &#x27;click&#x27; listeners with the callback body containing &#x60;searchString&#x60;.
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-addEventListener&quot;, &quot;click&quot;, &quot;searchString&quot;)
+&#x60;&#x60;&#x60;
 
     For instance, this listener will not be called:
-```javascript
-    el.addEventListener('click', () => {
-        window.test = 'searchString';
+&#x60;&#x60;&#x60;javascript
+    el.addEventListener(&#x27;click&#x27;, () &#x3D;&gt; {
+        window.test &#x3D; &#x27;searchString&#x27;;
     });
-```
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-addEventListener.js)
 * * *
 
-### <a id="prevent-adfly"></a> ⚡️ prevent-adfly
+### &lt;a id&#x3D;&quot;prevent-adfly&quot;&gt;&lt;/a&gt; ⚡️ prevent-adfly
 
 Prevents anti-adblock scripts on adfly short links.
 
@@ -663,13 +663,13 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#adfly-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-adfly")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-adfly&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-adfly.js)
 * * *
 
-### <a id="prevent-bab"></a> ⚡️ prevent-bab
+### &lt;a id&#x3D;&quot;prevent-bab&quot;&gt;&lt;/a&gt; ⚡️ prevent-bab
 
 Prevents BlockAdblock script from detecting an ad blocker.
 
@@ -677,13 +677,13 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#bab-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-bab")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-bab&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-bab.js)
 * * *
 
-### <a id="prevent-eval-if"></a> ⚡️ prevent-eval-if
+### &lt;a id&#x3D;&quot;prevent-eval-if&quot;&gt;&lt;/a&gt; ⚡️ prevent-eval-if
 
 Prevents page to use eval matching payload
 
@@ -691,16 +691,16 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#noeval-ifjs-
 
 **Parameters**
-- `search` string or regexp matching stringified eval payload
+- &#x60;search&#x60; string or regexp matching stringified eval payload
 
 **Examples**
-```
+&#x60;&#x60;&#x60;
 !
-```
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-eval-if.js)
 * * *
 
-### <a id="prevent-fab-3.2.0-scriptlet"></a> ⚡️ prevent-fab-3.2.0
+### &lt;a id&#x3D;&quot;prevent-fab-3.2.0-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ prevent-fab-3.2.0
 
 Prevents execution of the FAB script v3.2.0
 
@@ -708,13 +708,13 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#fuckadblockjs-320-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-fab-3.2.0")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-fab-3.2.0&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
 * * *
 
-### <a id="prevent-popads-net-scriptlet"></a> ⚡️ prevent-popads-net
+### &lt;a id&#x3D;&quot;prevent-popads-net-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ prevent-popads-net
 
 Aborts on property write (PopAds, popns), throws reference error with random id
 
@@ -722,141 +722,141 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#popadsnetjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-popads-net")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-popads-net&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
 * * *
 
-### <a id="prevent-setInterval"></a> ⚡️ prevent-setInterval
+### &lt;a id&#x3D;&quot;prevent-setInterval&quot;&gt;&lt;/a&gt; ⚡️ prevent-setInterval
 
-Prevents a `setInterval` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified interval.
+Prevents a &#x60;setInterval&#x60; call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified interval.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#setinterval-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-setInterval"[, <search>[, <interval>]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-setInterval&quot;[, &lt;search&gt;[, &lt;interval&gt;]])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `search` (optional) string or regular expression that must match the stringified callback . If not set, prevents all `setInterval` calls.
-- `interval` (optional) must be an integer. If set, it matches the interval passed to the `setInterval` call.
+- &#x60;search&#x60; (optional) string or regular expression that must match the stringified callback . If not set, prevents all &#x60;setInterval&#x60; calls.
+- &#x60;interval&#x60; (optional) must be an integer. If set, it matches the interval passed to the &#x60;setInterval&#x60; call.
 
 **Example**
 
-1. Prevents `setInterval` calls if the callback contains `value` and the interval is set to `300`.
-    ```
-    example.org#%#//scriptlet("prevent-setInterval", "value", "300")
-    ```
+1. Prevents &#x60;setInterval&#x60; calls if the callback contains &#x60;value&#x60; and the interval is set to &#x60;300&#x60;.
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-setInterval&quot;, &quot;value&quot;, &quot;300&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the followiing call will be prevented:
-    ```javascript
+    &#x60;&#x60;&#x60;javascript
     setInterval(function () {
-        window.test = "value";
+        window.test &#x3D; &quot;value&quot;;
     }, 300);
-    ```
+    &#x60;&#x60;&#x60;
 
-2. Prevents `setInterval` calls if the callback matches `/\.test/` regardless of the interval.
-    ```
-    example.org#%#//scriptlet("prevent-setInterval", "/\.test/")
-    ```
+2. Prevents &#x60;setInterval&#x60; calls if the callback matches &#x60;/\.test/&#x60; regardless of the interval.
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-setInterval&quot;, &quot;/\.test/&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the followiing call will be prevented:
-    ```javascript
+    &#x60;&#x60;&#x60;javascript
     setInterval(function () {
-        window.test = "value";
+        window.test &#x3D; &quot;value&quot;;
     }, 100);
-    ```
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setInterval.js)
 * * *
 
-### <a id="prevent-setTimeout"></a> ⚡️ prevent-setTimeout
+### &lt;a id&#x3D;&quot;prevent-setTimeout&quot;&gt;&lt;/a&gt; ⚡️ prevent-setTimeout
 
-Prevents a `setTimeout` call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified delay.
+Prevents a &#x60;setTimeout&#x60; call if the text of the callback is matching the specified search string/regexp and (optionally) have the specified delay.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#settimeout-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-setTimeout"[, <search>[, <delay>]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-setTimeout&quot;[, &lt;search&gt;[, &lt;delay&gt;]])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `search` (optional) string or regular expression that must match the stringified callback . If not set, prevents all `setTimeout` calls.
-- `delay` (optional) must be an integer. If set, it matches the delay passed to the `setTimeout` call.
+- &#x60;search&#x60; (optional) string or regular expression that must match the stringified callback . If not set, prevents all &#x60;setTimeout&#x60; calls.
+- &#x60;delay&#x60; (optional) must be an integer. If set, it matches the delay passed to the &#x60;setTimeout&#x60; call.
 
 **Examples**
 
-1. Prevents `setTimeout` calls if the callback contains `value` and the delay is set to `300`.
-    ```
-    example.org#%#//scriptlet("prevent-setTimeout", "value", "300")
-    ```
+1. Prevents &#x60;setTimeout&#x60; calls if the callback contains &#x60;value&#x60; and the delay is set to &#x60;300&#x60;.
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-setTimeout&quot;, &quot;value&quot;, &quot;300&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the followiing call will be prevented:
-    ```javascript
+    &#x60;&#x60;&#x60;javascript
     setTimeout(function () {
-        window.test = "value";
+        window.test &#x3D; &quot;value&quot;;
     }, 300);
-    ```
+    &#x60;&#x60;&#x60;
 
-2. Prevents `setTimeout` calls if the callback matches `/\.test/` regardless of the delay.
-    ```bash
-    example.org#%#//scriptlet("prevent-setTimeout", "/\.test/")
-    ```
+2. Prevents &#x60;setTimeout&#x60; calls if the callback matches &#x60;/\.test/&#x60; regardless of the delay.
+    &#x60;&#x60;&#x60;bash
+    example.org#%#//scriptlet(&quot;prevent-setTimeout&quot;, &quot;/\.test/&quot;)
+    &#x60;&#x60;&#x60;
 
     For instance, the followiing call will be prevented:
-    ```javascript
+    &#x60;&#x60;&#x60;javascript
     setTimeout(function () {
-        window.test = "value";
+        window.test &#x3D; &quot;value&quot;;
     }, 100);
-    ```
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-setTimeout.js)
 * * *
 
-### <a id="prevent-window-open"></a> ⚡️ prevent-window-open
+### &lt;a id&#x3D;&quot;prevent-window-open&quot;&gt;&lt;/a&gt; ⚡️ prevent-window-open
 
-Prevents `window.open` calls when URL either matches or not matches the specified string/regexp. Using it without parameters prevents all `window.open` calls.
+Prevents &#x60;window.open&#x60; calls when URL either matches or not matches the specified string/regexp. Using it without parameters prevents all &#x60;window.open&#x60; calls.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#windowopen-defuserjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("prevent-window-open"[, <match>[, <search>]])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;prevent-window-open&quot;[, &lt;match&gt;[, &lt;search&gt;]])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `match` (optional) defaults to "matching", any positive number for "matching", 0 or any string for "not matching",
-- `search` (optional) string or regexp for matching the URL passed to `window.open` call.
+- &#x60;match&#x60; (optional) defaults to &quot;matching&quot;, any positive number for &quot;matching&quot;, 0 or any string for &quot;not matching&quot;,
+- &#x60;search&#x60; (optional) string or regexp for matching the URL passed to &#x60;window.open&#x60; call.
 
 **Example**
 
-1. Prevent all `window.open` calls:
-```
-    example.org#%#//scriptlet("prevent-window-open")
-```
+1. Prevent all &#x60;window.open&#x60; calls:
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-window-open&quot;)
+&#x60;&#x60;&#x60;
 
-2. Prevent `window.open` for all URLs containing `example`:
-```
-    example.org#%#//scriptlet("prevent-window-open", "1", "example")
-```
+2. Prevent &#x60;window.open&#x60; for all URLs containing &#x60;example&#x60;:
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-window-open&quot;, &quot;1&quot;, &quot;example&quot;)
+&#x60;&#x60;&#x60;
 
-3. Prevent `window.open` for all URLs matching RegExp `/example\./`:
-```
-    example.org#%#//scriptlet("prevent-window-open", "1", "/example\./")
-```
+3. Prevent &#x60;window.open&#x60; for all URLs matching RegExp &#x60;/example\./&#x60;:
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-window-open&quot;, &quot;1&quot;, &quot;/example\./&quot;)
+&#x60;&#x60;&#x60;
 
-4. Prevent `window.open` for all URLs **NOT** containing `example`:
-```
-    example.org#%#//scriptlet("prevent-window-open", "0", "example")
-```
+4. Prevent &#x60;window.open&#x60; for all URLs **NOT** containing &#x60;example&#x60;:
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;prevent-window-open&quot;, &quot;0&quot;, &quot;example&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/prevent-window-open.js)
 * * *
 
-### <a id="remove-attr"></a> ⚡️ remove-attr
+### &lt;a id&#x3D;&quot;remove-attr&quot;&gt;&lt;/a&gt; ⚡️ remove-attr
 
 Removes attributes from DOM nodes. Will run only once after page load.
 
@@ -864,47 +864,47 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#remove-attrjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("remove-attr", attrs[, selector])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;remove-attr&quot;, attrs[, selector])
+&#x60;&#x60;&#x60;
 
-- `attrs` - required, attribute or list of attributes joined by |
-- `selector` - optional, CSS selector, specifies nodes from which attributes will be removed
+- &#x60;attrs&#x60; - required, attribute or list of attributes joined by |
+- &#x60;selector&#x60; - optional, CSS selector, specifies nodes from which attributes will be removed
 
 **Examples**
 1.  Removes by attribute
-    ```
-    example.org#%#//scriptlet("remove-attr", "example|test")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;remove-attr&quot;, &quot;example|test&quot;)
+    &#x60;&#x60;&#x60;
 
-    ```html
-    <!-- before  -->
-    <div example="true" test="true">Some text</div>
+    &#x60;&#x60;&#x60;html
+    &lt;!-- before  --&gt;
+    &lt;div example&#x3D;&quot;true&quot; test&#x3D;&quot;true&quot;&gt;Some text&lt;/div&gt;
 
-    <!-- after -->
-    <div>Some text</div>
-    ```
+    &lt;!-- after --&gt;
+    &lt;div&gt;Some text&lt;/div&gt;
+    &#x60;&#x60;&#x60;
 
 2. Removes with specified selector
-    ```
-    example.org#%#//scriptlet("remove-attr", "example", ".inner")
-    ```
+    &#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;remove-attr&quot;, &quot;example&quot;, &quot;.inner&quot;)
+    &#x60;&#x60;&#x60;
 
-    ```html
-    <!-- before -->
-    <div class="wrapper" example="true">
-        <div class="inner" example="true">Some text</div>
-    </div>
+    &#x60;&#x60;&#x60;html
+    &lt;!-- before --&gt;
+    &lt;div class&#x3D;&quot;wrapper&quot; example&#x3D;&quot;true&quot;&gt;
+        &lt;div class&#x3D;&quot;inner&quot; example&#x3D;&quot;true&quot;&gt;Some text&lt;/div&gt;
+    &lt;/div&gt;
 
-    <!-- after -->
-    <div class="wrapper" example="true">
-        <div class="inner">Some text</div>
-    </div>
-    ```
+    &lt;!-- after --&gt;
+    &lt;div class&#x3D;&quot;wrapper&quot; example&#x3D;&quot;true&quot;&gt;
+        &lt;div class&#x3D;&quot;inner&quot;&gt;Some text&lt;/div&gt;
+    &lt;/div&gt;
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-attr.js)
 * * *
 
-### <a id="remove-cookie"></a> ⚡️ remove-cookie
+### &lt;a id&#x3D;&quot;remove-cookie&quot;&gt;&lt;/a&gt; ⚡️ remove-cookie
 
 Removes current page cookies by passed string matching with name. For current domain and subdomains. Runs on load and before unload.
 
@@ -912,88 +912,88 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#cookie-removerjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("remove-cookie"[, match])
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;remove-cookie&quot;[, match])
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `match` (optional) String or regex matching the cookie name. If not specified all accessible cookies will be removed.
+- &#x60;match&#x60; (optional) String or regex matching the cookie name. If not specified all accessible cookies will be removed.
 
 **Examples**
 1. Removes all cookies:
-```
-    example.org#%#//scriptlet("remove-cookie")
-```
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;remove-cookie&quot;)
+&#x60;&#x60;&#x60;
 
-2. Removes cookies which name contains `example` string.
-```
-    example.org#%#//scriptlet("remove-cookie", "example")
-```
+2. Removes cookies which name contains &#x60;example&#x60; string.
+&#x60;&#x60;&#x60;
+    example.org#%#//scriptlet(&quot;remove-cookie&quot;, &quot;example&quot;)
+&#x60;&#x60;&#x60;
 
     For instance this cookie will be removed
-    ```javascript
-    document.cookie = '__example=randomValue';
-    ```
+    &#x60;&#x60;&#x60;javascript
+    document.cookie &#x3D; &#x27;__example&#x3D;randomValue&#x27;;
+    &#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/remove-cookie.js)
 * * *
 
-### <a id="scorecardresearch-beacon-scriptlet"></a> ⚡️ scorecardresearch-beacon
+### &lt;a id&#x3D;&quot;scorecardresearch-beacon-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ scorecardresearch-beacon
 
 Mocks Scorecard Research API.
 
-It is mostly used for `$redirect` rules.
+It is mostly used for &#x60;$redirect&#x60; rules.
 See [redirect description](#scorecardresearch-beacon-redirect).
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/blob/a94df7f3b27080ae2dcb3b914ace39c0c294d2f6/src/web_accessible_resources/scorecardresearch_beacon.js
 
 **Syntax**
-```
-example.org#%#//scriptlet("scorecardresearch-beacon")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;scorecardresearch-beacon&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/scorecardresearch-beacon.js)
 * * *
 
-### <a id="set-constant"></a> ⚡️ set-constant
+### &lt;a id&#x3D;&quot;set-constant&quot;&gt;&lt;/a&gt; ⚡️ set-constant
 
 Creates a constant property and assigns it one of the values from the predefined list.
 
-> Actually, it's not a constant. Please note, that it can be rewritten with a value of a different type.
+&gt; Actually, it&#x27;s not a constant. Please note, that it can be rewritten with a value of a different type.
 
 Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#set-constantjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("set-constant", <property>, <value>)
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;set-constant&quot;, &lt;property&gt;, &lt;value&gt;)
+&#x60;&#x60;&#x60;
 
 **Parameters**
-- `property` (required) path to a property (joined with `.` if needed). The property must be attached to `window`.
-- `value` (required). Possible values:
-    - positive decimal integer `<= 32767`
+- &#x60;property&#x60; (required) path to a property (joined with &#x60;.&#x60; if needed). The property must be attached to &#x60;window&#x60;.
+- &#x60;value&#x60; (required). Possible values:
+    - positive decimal integer &#x60;&lt;&#x3D; 32767&#x60;
     - one of the predefined constants:
-        - `undefined`
-        - `false`
-        - `true`
-        - `null`
-        - `noopFunc` - function with empty body
-        - `trueFunc` - function returning true
-        - `falseFunc` - function returning false
-        - `''` - empty string
+        - &#x60;undefined&#x60;
+        - &#x60;false&#x60;
+        - &#x60;true&#x60;
+        - &#x60;null&#x60;
+        - &#x60;noopFunc&#x60; - function with empty body
+        - &#x60;trueFunc&#x60; - function returning true
+        - &#x60;falseFunc&#x60; - function returning false
+        - &#x60;&#x27;&#x27;&#x60; - empty string
 
 **Examples**
-```
-! window.firstConst === false // this comparision will return true
-example.org#%#//scriptlet("set-constant", "firstConst", "false")
+&#x60;&#x60;&#x60;
+! window.firstConst &#x3D;&#x3D;&#x3D; false // this comparision will return true
+example.org#%#//scriptlet(&quot;set-constant&quot;, &quot;firstConst&quot;, &quot;false&quot;)
 
-! window.secondConst() === true // call to the secondConst will return true
-example.org#%#//scriptlet("set-constant", "secondConst", "trueFunc")
-```
+! window.secondConst() &#x3D;&#x3D;&#x3D; true // call to the secondConst will return true
+example.org#%#//scriptlet(&quot;set-constant&quot;, &quot;secondConst&quot;, &quot;trueFunc&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-constant.js)
 * * *
 
-### <a id="set-popads-dummy-scriptlet"></a> ⚡️ set-popads-dummy
+### &lt;a id&#x3D;&quot;set-popads-dummy-scriptlet&quot;&gt;&lt;/a&gt; ⚡️ set-popads-dummy
 
 Sets static properties PopAds and popns.
 
@@ -1001,9 +1001,9 @@ Related UBO scriptlet:
 https://github.com/gorhill/uBlock/wiki/Resources-Library#popads-dummyjs-
 
 **Syntax**
-```
-example.org#%#//scriptlet("set-popads-dummy")
-```
+&#x60;&#x60;&#x60;
+example.org#%#//scriptlet(&quot;set-popads-dummy&quot;)
+&#x60;&#x60;&#x60;
 [Scriptlet source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
 * * *
 
@@ -1142,86 +1142,86 @@ Redirects request to an empty [VAST](https://en.wikipedia.org/wiki/Video_Ad_Serv
 [Redirect source](./src/redirects/static-redirects.yml)
 * * *
 
-### <a id="google-analytics-ga-redirect"></a> ⚡️ google-analytics-ga
+### &lt;a id&#x3D;&quot;google-analytics-ga-redirect&quot;&gt;&lt;/a&gt; ⚡️ google-analytics-ga
 
 Mocks old Google Analytics API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=google-analytics-ga
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;google-analytics-ga
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics-ga.js)
 * * *
 
-### <a id="google-analytics-redirect"></a> ⚡️ google-analytics
+### &lt;a id&#x3D;&quot;google-analytics-redirect&quot;&gt;&lt;/a&gt; ⚡️ google-analytics
 
 Mocks Google Analytics API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=google-analytics
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;google-analytics
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/google-analytics.js)
 * * *
 
-### <a id="googlesyndication-adsbygoogle-redirect"></a> ⚡️ googlesyndication-adsbygoogle
+### &lt;a id&#x3D;&quot;googlesyndication-adsbygoogle-redirect&quot;&gt;&lt;/a&gt; ⚡️ googlesyndication-adsbygoogle
 
 Mocks Google AdSense API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=googlesyndication-adsbygoogle
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;googlesyndication-adsbygoogle
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googlesyndication-adsbygoogle.js)
 * * *
 
-### <a id="googletagmanager-gtm-redirect"></a> ⚡️ googletagmanager-gtm
+### &lt;a id&#x3D;&quot;googletagmanager-gtm-redirect&quot;&gt;&lt;/a&gt; ⚡️ googletagmanager-gtm
 
 Mocks Google Tag Manager API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=googletagmanager-gtm
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;googletagmanager-gtm
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googletagmanager-gtm.js)
 * * *
 
-### <a id="googletagservices-gpt-redirect"></a> ⚡️ googletagservices-gpt
+### &lt;a id&#x3D;&quot;googletagservices-gpt-redirect&quot;&gt;&lt;/a&gt; ⚡️ googletagservices-gpt
 
 Mocks Google Publisher Tag API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=googletagservices-gpt
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;googletagservices-gpt
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/googletagservices-gpt.js)
 * * *
 
-### <a id="metrika-yandex-tag-redirect"></a> ⚡️ metrika-yandex-tag
+### &lt;a id&#x3D;&quot;metrika-yandex-tag-redirect&quot;&gt;&lt;/a&gt; ⚡️ metrika-yandex-tag
 
 Mocks Yandex Metrika API.
 https://yandex.ru/support/metrica/objects/method-reference.html
 
 **Example**
-```
-||example.org/index.js$script,redirect=metrika-yandex-watch
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;metrika-yandex-watch
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-tag.js)
 * * *
 
-### <a id="metrika-yandex-watch-redirect"></a> ⚡️ metrika-yandex-watch
+### &lt;a id&#x3D;&quot;metrika-yandex-watch-redirect&quot;&gt;&lt;/a&gt; ⚡️ metrika-yandex-watch
 
 Mocks the old Yandex Metrika API.
 https://yandex.ru/support/metrica/objects/_method-reference.html
 
 **Example**
-```
-||example.org/index.js$script,redirect=metrika-yandex-watch
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;metrika-yandex-watch
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/metrika-yandex-watch.js)
 * * *
 
-### <a id="noeval.js"></a> ⚡️ noeval.js
+### &lt;a id&#x3D;&quot;noeval.js&quot;&gt;&lt;/a&gt; ⚡️ noeval.js
 
 Redirects request to the source which sets static properties to PopAds and popns objects
 
@@ -1233,53 +1233,53 @@ https://github.com/gorhill/uBlock/wiki/Resources-Library#noevaljs-
 https://github.com/gorhill/uBlock/wiki/Resources-Library#silent-noevaljs-
 
 **Example**
-```
-||example.org/index.js$script,redirect=noeval.js
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;noeval.js
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/noeval.js)
 * * *
 
-### <a id="prevent-fab-3.2.0-redirect"></a> ⚡️ prevent-fab-3.2.0
+### &lt;a id&#x3D;&quot;prevent-fab-3.2.0-redirect&quot;&gt;&lt;/a&gt; ⚡️ prevent-fab-3.2.0
 
 Redirects fuckadblock script to the source js file
 
 **Example**
-```
-\*\/fuckadblock-$script,redirect=prevent-fab-3.2.0
-```
+&#x60;&#x60;&#x60;
+\*\/fuckadblock-$script,redirect&#x3D;prevent-fab-3.2.0
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/prevent-fab-3.2.0.js)
 * * *
 
-### <a id="prevent-popads-net-redirect"></a> ⚡️ prevent-popads-net
+### &lt;a id&#x3D;&quot;prevent-popads-net-redirect&quot;&gt;&lt;/a&gt; ⚡️ prevent-popads-net
 
 Redirects request to the source which sets static properties to PopAds and popns objects
 
 **Example**
-```
-||popads.net/pop.js$script,redirect=prevent-popads-net
-```
+&#x60;&#x60;&#x60;
+||popads.net/pop.js$script,redirect&#x3D;prevent-popads-net
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/prevent-popads-net.js)
 * * *
 
-### <a id="scorecardresearch-beacon-redirect"></a> ⚡️ scorecardresearch-beacon
+### &lt;a id&#x3D;&quot;scorecardresearch-beacon-redirect&quot;&gt;&lt;/a&gt; ⚡️ scorecardresearch-beacon
 
 Mocks Scorecard Research API.
 
 **Example**
-```
-||example.org/index.js$script,redirect=scorecardresearch-beacon
-```
+&#x60;&#x60;&#x60;
+||example.org/index.js$script,redirect&#x3D;scorecardresearch-beacon
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/scorecardresearch-beacon.js)
 * * *
 
-### <a id="set-popads-dummy-redirect"></a> ⚡️ set-popads-dummy
+### &lt;a id&#x3D;&quot;set-popads-dummy-redirect&quot;&gt;&lt;/a&gt; ⚡️ set-popads-dummy
 
 Redirects request to the source which sets static properties to PopAds and popns objectss
 
 **Example**
-```
-||popads.net^$script,redirect=set-popads-dummy,domain=example.org
-```
+&#x60;&#x60;&#x60;
+||popads.net^$script,redirect&#x3D;set-popads-dummy,domain&#x3D;example.org
+&#x60;&#x60;&#x60;
 [Redirect source](/Volumes/dev/scriptlets/src/scriptlets/set-popads-dummy.js)
 * * *
 
