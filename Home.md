@@ -6,7 +6,7 @@
 AdGuard supports a lot of different scriptlets. Please note, that in order to achieve cross-blocker compatibility, we also support syntax of uBO and ABP. 
 
 * **[Scriptlets list](LINK_TO_SCRIPTLETS_LIST)**
-* **[Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)**
+* **[Scriptlets compatibility table](./wiki/about-scriptlets.md#scriptlets)**
 
 ## Available redirects
 AdGuard is able to redirect web requests to a local "resource".
