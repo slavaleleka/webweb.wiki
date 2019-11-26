@@ -1,5 +1,16 @@
-# AdGuard Scriptlets and Resources
-[![Build Status](https://travis-ci.org/AdguardTeam/Scriptlets.svg?branch=master)](https://travis-ci.org/AdguardTeam/Scriptlets)
+# AdGuard Scriptlets and Redirect resources
+[![Build Status](https://travis-ci.com/AdguardTeam/Scriptlets.svg?branch=master)](https://travis-ci.com/AdguardTeam/Scriptlets)
+
+* [Scriptlets](#scriptlets)
+    * [Syntax](#syntax)
+    * [Available scriptlets](./wiki/about-scriptlets.md#scriptlets)        
+    * [Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)
+* [Redirect resources](#redirect-resources)
+    * [Syntax](#redirect-syntax)
+    * [Available redirect resources](./wiki/about-redirects.md#redirect-resources)
+    * [Redirect resources compatibility table](./wiki/compatibility-table.md#redirects)
+* [How to build](#how-to-build)
+* [Browser compatibility](#browser-compatibility)
 
 ## Scriptlets
 
@@ -33,7 +44,7 @@ example.org#%#//scriptlet("abort-on-property-read", "alert")
 This rule applies the `abort-on-property-read` scriptlet on all pages of `example.org` and its subdomains, and passes one orgument to it (`alert`).
 
 * **[Scriptlets list](./wiki/about-scriptlets.md#scriptlets)**
-* **[Scriptlets compatibility table](./wiki/about-scriptlets.md#scriptlets)**
+* **[Scriptlets compatibility table](./wiki/compatibility-table.md#scriptlets)**
 
 
 ## Redirect resources
